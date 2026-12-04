@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All American Diner — Staff Scheduling &amp; Time Tracking · Case Study · Alex Burdier</title>
+<meta name="description" content="UX case study: a staff scheduling and time-tracking product for a diner — mobile app for employees, live dashboard for supervisors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px} h3{margin:22px 0 8px}
+p{max-width:720px} ul{max-width:720px}
+figure{margin:24px 0} figure img{max-width:100%;border:1px solid var(--line);border-radius:var(--rad);display:block}
+figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
+.wf{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:22px;overflow-x:auto}
+.wf svg text{font-family:"Roboto",sans-serif;fill:#8a93a3}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;align-items:start}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">UX Case Study · Product Design</div>
+  <h1>All American Diner — Staff Scheduling &amp; Time Tracking</h1>
+  <p class="lede">One product, two audiences: a fast mobile app employees use to clock in and check their shifts, and a live web dashboard where supervisors see the whole floor at a glance.</p>
+  <div class="meta"><span>Role: UX/UI Design</span><span>Platforms: iOS app + Web dashboard</span><span>Users: Restaurant staff &amp; supervisors</span><span>Sector: Hospitality operations</span></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The problem</h2>
+  <p>A busy diner runs on paper schedules and memory: shifts change by phone call, clock-ins are tracked by hand, and a supervisor only learns someone is late when a station is already empty. The design had to solve two very different jobs at once:</p>
+  <ul>
+    <li><strong>For employees</strong> — clock in or out in seconds, see the week's shifts and stations, and check accumulated hours without asking a manager.</li>
+    <li><strong>For supervisors</strong> — one live view of who is on shift, on break, late or absent, with alerts that surface problems before they hit the floor.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Process</h2>
+  <p>The work moved from structure to surface: map the two user journeys (employee shift day, supervisor shift day), lock the information architecture in low-fidelity wireframes, refine the mobile flows to mid-fidelity, and finish with the supervisor dashboard as the high-fidelity piece — status color and alert hierarchy carry the whole experience there.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Wireframes — low fidelity</h2>
+  <div class="two">
+    <figure>
+      <div class="wf">
+      <svg width="300" height="520" viewBox="0 0 300 520" role="img" aria-label="Low-fidelity wireframe of the mobile clock-in screen">
+        <rect x="10" y="10" width="280" height="500" rx="26" fill="#fff" stroke="#c3c9d4" stroke-width="2"/>
+        <rect x="115" y="26" width="70" height="8" rx="4" fill="#e2e5ec"/>
+        <rect x="95" y="58" width="110" height="52" fill="#eef0f4" stroke="#c3c9d4"/>
+        <text x="150" y="89" text-anchor="middle" font-size="12">LOGO</text>
+        <rect x="40" y="134" width="130" height="16" fill="#e2e5ec"/>
+        <rect x="40" y="170" width="220" height="52" rx="8" fill="#fff" stroke="#9aa3b2" stroke-width="2"/>
+        <text x="150" y="201" text-anchor="middle" font-size="13">CLOCK IN</text>
+        <rect x="40" y="244" width="220" height="86" rx="8" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="56" y="260" width="110" height="11" fill="#e2e5ec"/>
+        <rect x="56" y="282" width="150" height="9" fill="#eef0f4"/>
+        <rect x="56" y="300" width="90" height="9" fill="#eef0f4"/>
+        <rect x="40" y="346" width="220" height="52" rx="8" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="56" y="366" width="100" height="11" fill="#e2e5ec"/>
+        <rect x="40" y="414" width="220" height="66" rx="8" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="56" y="430" width="120" height="11" fill="#e2e5ec"/>
+        <rect x="56" y="452" width="160" height="9" fill="#eef0f4"/>
+      </svg>
+      </div>
+      <figcaption>Mobile — Clock In. One primary action, then the only three things an employee checks: upcoming shift, break, recent activity.</figcaption>
+    </figure>
+    <figure>
+      <div class="wf">
+      <svg width="470" height="330" viewBox="0 0 760 520" role="img" aria-label="Low-fidelity wireframe of the supervisor dashboard">
+        <rect x="10" y="10" width="740" height="500" rx="12" fill="#fff" stroke="#c3c9d4" stroke-width="2"/>
+        <rect x="10" y="10" width="150" height="500" fill="#eef0f4" stroke="#c3c9d4"/>
+        <rect x="28" y="34" width="90" height="12" fill="#dfe3ea"/>
+        <rect x="28" y="80" width="114" height="26" rx="6" fill="#fff" stroke="#9aa3b2"/>
+        <rect x="28" y="120" width="100" height="10" fill="#dfe3ea"/><rect x="28" y="150" width="100" height="10" fill="#dfe3ea"/><rect x="28" y="180" width="100" height="10" fill="#dfe3ea"/><rect x="28" y="210" width="100" height="10" fill="#dfe3ea"/><rect x="28" y="240" width="100" height="10" fill="#dfe3ea"/>
+        <rect x="184" y="30" width="120" height="12" fill="#e2e5ec"/>
+        <rect x="184" y="66" width="126" height="86" rx="8" fill="#fff" stroke="#c3c9d4"/><rect x="322" y="66" width="126" height="86" rx="8" fill="#fff" stroke="#c3c9d4"/><rect x="460" y="66" width="126" height="86" rx="8" fill="#fff" stroke="#c3c9d4"/><rect x="598" y="66" width="126" height="86" rx="8" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="198" y="84" width="70" height="9" fill="#eef0f4"/><rect x="198" y="104" width="46" height="20" fill="#e2e5ec"/>
+        <rect x="336" y="84" width="70" height="9" fill="#eef0f4"/><rect x="336" y="104" width="46" height="20" fill="#e2e5ec"/>
+        <rect x="474" y="84" width="70" height="9" fill="#eef0f4"/><rect x="474" y="104" width="46" height="20" fill="#e2e5ec"/>
+        <rect x="612" y="84" width="70" height="9" fill="#eef0f4"/><rect x="612" y="104" width="46" height="20" fill="#e2e5ec"/>
+        <rect x="184" y="176" width="330" height="318" rx="8" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="200" y="194" width="140" height="12" fill="#e2e5ec"/>
+        <rect x="200" y="228" width="290" height="10" fill="#eef0f4"/><rect x="200" y="262" width="290" height="10" fill="#eef0f4"/><rect x="200" y="296" width="290" height="10" fill="#eef0f4"/><rect x="200" y="330" width="290" height="10" fill="#eef0f4"/><rect x="200" y="364" width="290" height="10" fill="#eef0f4"/>
+        <rect x="530" y="176" width="194" height="318" rx="8" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="546" y="194" width="120" height="12" fill="#e2e5ec"/>
+        <rect x="546" y="226" width="162" height="52" rx="6" fill="#eef0f4" stroke="#c3c9d4"/><rect x="546" y="292" width="162" height="52" rx="6" fill="#eef0f4" stroke="#c3c9d4"/><rect x="546" y="358" width="162" height="52" rx="6" fill="#eef0f4" stroke="#c3c9d4"/>
+        <text x="627" y="259" text-anchor="middle" font-size="12">ALERTS</text>
+      </svg>
+      </div>
+      <figcaption>Web — Supervisor dashboard. Fixed nav, four KPI cards on top, live shift status on the left, alerts rail on the right.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Mid fidelity — the employee app</h2>
+  <figure>
+    <img src="img/diner-app.jpg" alt="Four mobile screens of the All American Diner staff app: Clock In/Out, Schedule, Time Tracking and Team Schedule">
+    <figcaption>The four core mobile flows in mid-fidelity: Clock In/Out, Schedule (shifts with stations — Booths, Counter, Tables), Time Tracking (weekly totals with export), and Team Schedule.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Final design — the supervisor dashboard</h2>
+  <figure>
+    <img src="img/diner-dashboard.jpg" alt="Supervisor dashboard for All American Diner showing current shift status, KPI cards and alerts">
+    <figcaption>High-fidelity dashboard: KPI cards (on shift, late/absent, on break), a real-time shift-status list with color-coded status pills, and an alerts panel that escalates from “employee is late” to schedule approvals.</figcaption>
+  </figure>
+  <h3>Key design decisions</h3>
+  <ul>
+    <li><strong>One-tap clock-in.</strong> The employee home screen is a single primary button; everything else is read-only information ranked by urgency.</li>
+    <li><strong>Status is color, everywhere.</strong> The same pill language (on shift / on break / late / off shift) runs from the mobile app to the dashboard, so staff and supervisors share one vocabulary.</li>
+    <li><strong>Alerts before data.</strong> Supervisors get an exception rail — late arrivals, extended breaks, uncovered positions — instead of having to scan raw lists.</li>
+    <li><strong>Stations, not just shifts.</strong> Every shift carries its station (Booths, Counter, Tables), because in a diner <em>where</em> someone works matters as much as <em>when</em>.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="../index.html">Portfolio home</a> · <a href="bonamaison.html">Next case study: Bonamaison →</a>
+</div></footer>
+</body>
+</html>

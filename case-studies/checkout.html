@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout Flow — E-commerce Prototype · Case Study · Alex Burdier</title>
+<meta name="description" content="UX case study and working prototype: a three-step e-commerce checkout with inline validation, persistent order summary and accessible error handling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--acc-d:#1f56e0;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+.cta{display:inline-block;margin-top:22px;background:var(--acc);color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:500}
+.cta:hover{background:var(--acc-d)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px} h3{margin:22px 0 8px}
+p{max-width:720px} ul{max-width:720px}
+figure{margin:24px 0}
+.wf{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:22px;overflow-x:auto}
+.wf svg text{font-family:"Roboto",sans-serif;fill:#8a93a3}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">UX Case Study · Working Prototype</div>
+  <h1>Checkout Flow — Three Steps, No Surprises</h1>
+  <p class="lede">A self-directed prototype study: redesign the standard e-commerce checkout around one principle — the buyer should never wonder what happens next, what it costs, or what they did wrong.</p>
+  <div class="meta"><span>Role: UX Design + Front-End Build</span><span>Type: Interactive prototype (HTML/CSS/JS)</span><span>Focus: Forms, validation, accessibility</span></div>
+  <div><a class="cta" href="../prototypes/checkout.html">▶ Try the working prototype</a></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The problem</h2>
+  <p>Checkout is where e-commerce goes to die: long undifferentiated forms, totals that change without explanation, and errors announced only after submission — if at all. This prototype explores the counter-design:</p>
+  <ul>
+    <li><strong>Chunk the task</strong> — three short steps (Information → Payment → Review) with a visible progress indicator, instead of one endless page.</li>
+    <li><strong>Keep the total honest</strong> — a persistent order summary that updates in place and never changes without a visible reason.</li>
+    <li><strong>Fail helpfully</strong> — inline validation as fields are completed, error messages tied to the exact field, written to be understood by a person, not a developer.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Wireframes — the three steps</h2>
+  <figure>
+    <div class="wf">
+    <svg width="720" height="300" viewBox="0 0 760 320" role="img" aria-label="Low-fidelity wireframes of the three checkout steps">
+      <g>
+        <rect x="10" y="10" width="236" height="300" rx="10" fill="#fff" stroke="#c3c9d4" stroke-width="2"/>
+        <circle cx="48" cy="42" r="11" fill="#e2e5ec"/><circle cx="128" cy="42" r="11" fill="#eef0f4"/><circle cx="208" cy="42" r="11" fill="#eef0f4"/>
+        <text x="128" y="76" text-anchor="middle" font-size="12">STEP 1 — INFORMATION</text>
+        <rect x="30" y="94" width="196" height="22" fill="#fff" stroke="#c3c9d4"/><rect x="30" y="128" width="196" height="22" fill="#fff" stroke="#c3c9d4"/><rect x="30" y="162" width="94" height="22" fill="#fff" stroke="#c3c9d4"/><rect x="132" y="162" width="94" height="22" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="30" y="206" width="196" height="40" rx="6" fill="#eef0f4" stroke="#c3c9d4"/>
+        <text x="128" y="230" text-anchor="middle" font-size="11">ORDER SUMMARY</text>
+        <rect x="30" y="262" width="196" height="30" rx="6" fill="#e2e5ec"/>
+        <text x="128" y="281" text-anchor="middle" font-size="11">CONTINUE</text>
+      </g>
+      <g>
+        <rect x="262" y="10" width="236" height="300" rx="10" fill="#fff" stroke="#c3c9d4" stroke-width="2"/>
+        <circle cx="300" cy="42" r="11" fill="#eef0f4"/><circle cx="380" cy="42" r="11" fill="#e2e5ec"/><circle cx="460" cy="42" r="11" fill="#eef0f4"/>
+        <text x="380" y="76" text-anchor="middle" font-size="12">STEP 2 — PAYMENT</text>
+        <rect x="282" y="94" width="196" height="22" fill="#fff" stroke="#c3c9d4"/><rect x="282" y="128" width="94" height="22" fill="#fff" stroke="#c3c9d4"/><rect x="384" y="128" width="94" height="22" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="282" y="162" width="196" height="10" fill="#eef0f4"/>
+        <rect x="282" y="182" width="150" height="9" fill="#eef0f4"/>
+        <rect x="282" y="206" width="196" height="40" rx="6" fill="#eef0f4" stroke="#c3c9d4"/>
+        <text x="380" y="230" text-anchor="middle" font-size="11">ORDER SUMMARY</text>
+        <rect x="282" y="262" width="196" height="30" rx="6" fill="#e2e5ec"/>
+        <text x="380" y="281" text-anchor="middle" font-size="11">CONTINUE</text>
+      </g>
+      <g>
+        <rect x="514" y="10" width="236" height="300" rx="10" fill="#fff" stroke="#c3c9d4" stroke-width="2"/>
+        <circle cx="552" cy="42" r="11" fill="#eef0f4"/><circle cx="632" cy="42" r="11" fill="#eef0f4"/><circle cx="712" cy="42" r="11" fill="#e2e5ec"/>
+        <text x="632" y="76" text-anchor="middle" font-size="12">STEP 3 — REVIEW</text>
+        <rect x="534" y="94" width="196" height="52" rx="6" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="546" y="106" width="140" height="9" fill="#eef0f4"/><rect x="546" y="124" width="110" height="9" fill="#eef0f4"/>
+        <rect x="534" y="158" width="196" height="52" rx="6" fill="#fff" stroke="#c3c9d4"/>
+        <rect x="546" y="170" width="140" height="9" fill="#eef0f4"/><rect x="546" y="188" width="110" height="9" fill="#eef0f4"/>
+        <rect x="534" y="222" width="196" height="24" rx="6" fill="#eef0f4" stroke="#c3c9d4"/>
+        <text x="632" y="238" text-anchor="middle" font-size="11">TOTAL — UNCHANGED</text>
+        <rect x="534" y="262" width="196" height="30" rx="6" fill="#9aa3b2"/>
+        <text x="632" y="281" text-anchor="middle" font-size="11" fill="#fff">PLACE ORDER</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>One layout across all three steps: progress on top, the current task in the middle, the same summary block in the same place, one primary action. Only the middle changes.</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Key design decisions</h2>
+  <ul>
+    <li><strong>Validation lives next to the field.</strong> Errors appear inline as the buyer types or leaves a field — never as a surprise list after “submit”, and each message says how to fix the problem.</li>
+    <li><strong>The summary never moves.</strong> Same position, same total logic on every step, so the final review screen holds no price surprises.</li>
+    <li><strong>Built for keyboards and screen readers.</strong> Visible focus states, labelled fields, errors announced to assistive technology — accessibility treated as part of the flow, not an audit at the end.</li>
+    <li><strong>Review is a real step.</strong> Buyers confirm addresses and payment as readable summaries with edit paths back, rather than re-entering data.</li>
+  </ul>
+  <p>The prototype is fully interactive — validation, step navigation and the summary all work in the browser:</p>
+  <p><a class="cta" href="../prototypes/checkout.html">▶ Open the checkout prototype</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="bonamaison.html">← Previous case study: Bonamaison</a> · <a href="../index.html">Portfolio home</a>
+</div></footer>
+</body>
+</html>
