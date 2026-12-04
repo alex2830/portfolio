@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout Prototype — Alex Burdier</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#c9cedb;--acc:#2f6bff;--acc-d:#1f56e0;--err:#b42318;--ok:#157347;--soft:#f8f9fb}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);background:var(--soft)}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+a.back{font-size:.9rem} h1{font-size:1.6rem;margin:10px 0 4px} .sub{color:var(--mut);margin:0 0 24px}
+.layout{display:grid;grid-template-columns:1fr 320px;gap:22px} @media(max-width:760px){.layout{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.steps{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.step{flex:1;text-align:center;padding:9px 4px;border-radius:8px;background:#eef0f4;color:var(--mut);font-weight:500;font-size:.9rem}
+.step[aria-current="step"]{background:var(--acc);color:#fff}
+label{display:block;font-size:.88rem;font-weight:500;margin:14px 0 6px}
+input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.err-msg{color:var(--err);font-size:.85rem;margin-top:5px;display:none}
+input[aria-invalid="true"]{border-color:var(--err)} input[aria-invalid="true"] ~ .err-msg{display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{margin-top:22px;background:var(--acc);color:#fff;border:none;padding:13px 22px;border-radius:10px;font:inherit;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--acc-d)} .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);margin-right:10px}
+.sum h2{font-size:1.05rem;margin:0 0 12px} .line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef0f4;font-size:.95rem}
+.line.total{border-bottom:none;font-weight:700;font-size:1.05rem}
+.done{text-align:center;padding:34px 10px} .done .big{font-size:2.2rem} .done h2{color:var(--ok)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← Back to portfolio</a>
+  <h1>Checkout — UX Prototype</h1>
+  <p class="sub">Three-step checkout with inline validation, persistent order summary and accessible error handling. Demo data only.</p>
+  <div class="layout">
+    <div class="panel">
+      <div class="steps" role="list" aria-label="Checkout progress">
+        <div class="step" id="st1" aria-current="step">1 · Contact</div>
+        <div class="step" id="st2">2 · Payment</div>
+        <div class="step" id="st3">3 · Review</div>
+      </div>
+
+      <form id="f1" novalidate>
+        <label for="name">Full name</label>
+        <input id="name" autocomplete="name" required>
+        <p class="err-msg" role="alert">Please enter your name.</p>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <p class="err-msg" role="alert">Enter a valid email address.</p>
+        <label for="addr">Street address</label>
+        <input id="addr" autocomplete="street-address" required>
+        <p class="err-msg" role="alert">Please enter your address.</p>
+        <div class="row">
+          <div><label for="city">City</label><input id="city" required><p class="err-msg" role="alert">Required.</p></div>
+          <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" required><p class="err-msg" role="alert">Required.</p></div>
+        </div>
+        <button class="btn" type="submit">Continue to payment</button>
+      </form>
+
+      <form id="f2" novalidate hidden>
+        <label for="card">Card number</label>
+        <input id="card" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+        <p class="err-msg" role="alert">Enter the 16-digit card number (demo: any 16 digits).</p>
+        <div class="row">
+          <div><label for="exp">Expiry (MM/YY)</label><input id="exp" placeholder="12/28" required><p class="err-msg" role="alert">Use MM/YY.</p></div>
+          <div><label for="cvc">CVC</label><input id="cvc" inputmode="numeric" required><p class="err-msg" role="alert">3–4 digits.</p></div>
+        </div>
+        <button class="btn secondary" type="button" id="back1">Back</button>
+        <button class="btn" type="submit">Review order</button>
+      </form>
+
+      <div id="f3" hidden>
+        <h2 style="margin-top:0">Review your order</h2>
+        <p id="reviewText" style="color:var(--mut)"></p>
+        <button class="btn secondary" type="button" id="back2">Back</button>
+        <button class="btn" type="button" id="place">Place order</button>
+      </div>
+
+      <div id="done" class="done" hidden>
+        <div class="big">✅</div>
+        <h2>Order placed</h2>
+        <p style="color:var(--mut)">Confirmation #DEMO-2026-001 — this is a design prototype; nothing was charged.</p>
+      </div>
+    </div>
+
+    <aside class="panel sum" aria-label="Order summary">
+      <h2>Order summary</h2>
+      <div class="line"><span>Aurora UI Kit — Pro</span><span>$129.00</span></div>
+      <div class="line"><span>Design tokens add-on</span><span>$39.00</span></div>
+      <div class="line"><span>Shipping</span><span>Free</span></div>
+      <div class="line"><span>Tax (est.)</span><span>$12.60</span></div>
+      <div class="line total"><span>Total</span><span>$180.60</span></div>
+    </aside>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function validate(form, rules){
+  let ok=true, first=null;
+  for(const [id,test] of rules){
+    const el=$(id), valid=test(el.value.trim());
+    el.setAttribute('aria-invalid', valid?'false':'true');
+    if(!valid){ok=false; first=first||el;}
+  }
+  if(first) first.focus();
+  return ok;
+}
+function go(n){
+  [1,2,3].forEach(i=>{ $('f'+i).hidden = i!==n; $('st'+i).removeAttribute('aria-current'); });
+  $('done').hidden = n!==4;
+  if(n<=3) $('st'+n).setAttribute('aria-current','step');
+  if(n===4){ [1,2,3].forEach(i=>$('st'+i).removeAttribute('aria-current')); }
+}
+$('f1').addEventListener('submit',e=>{e.preventDefault();
+  if(validate('f1',[['name',v=>v.length>1],['email',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)],['addr',v=>v.length>3],['city',v=>v.length>1],['zip',v=>v.length>=3]])) go(2);});
+$('f2').addEventListener('submit',e=>{e.preventDefault();
+  if(validate('f2',[['card',v=>v.replace(/\s/g,'').length===16],['exp',v=>/^\d{2}\/\d{2}$/.test(v)],['cvc',v=>/^\d{3,4}$/.test(v)]])){
+    $('reviewText').textContent = `Shipping to ${$('name').value}, ${$('addr').value}, ${$('city').value} ${$('zip').value}. Paying with card ending in ${$('card').value.replace(/\s/g,'').slice(-4)}. Total $180.60.`;
+    go(3);}});
+$('back1').addEventListener('click',()=>go(1));
+$('back2').addEventListener('click',()=>go(2));
+$('place').addEventListener('click',()=>{ ['f1','f2','f3'].forEach(id=>$(id).hidden=true); go(4); });
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Prototype — Alex Burdier</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e2e5ec;--acc:#2f6bff;--ok:#157347;--warn:#b54708;--soft:#f8f9fb}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);background:var(--soft)}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh} @media(max-width:760px){.app{grid-template-columns:1fr} nav{display:none}}
+nav{background:#0b1220;color:#dbe2f0;padding:22px 16px} nav .brand{font-weight:700;color:#fff;font-size:1.05rem;margin-bottom:22px}
+nav a{display:block;color:#dbe2f0;text-decoration:none;padding:9px 10px;border-radius:8px;margin-bottom:4px} nav a[aria-current="page"]{background:#1a2338;color:#fff}
+main{padding:26px} h1{font-size:1.5rem;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .k{color:var(--mut);font-size:.85rem} .stat .v{font-size:1.7rem;font-weight:700;margin:4px 0} .up{color:var(--ok)} .down{color:var(--warn)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+.panel h2{font-size:1.05rem;margin:0 0 16px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:8px}
+.bar{flex:1;background:var(--acc);border-radius:6px 6px 0 0;position:relative;min-height:8px}
+.bar span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--mut)}
+.chart{padding-bottom:26px}
+table{width:100%;border-collapse:collapse;font-size:.95rem} caption{text-align:left;font-weight:700;padding-bottom:10px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line)} thead th{border-top:none;color:var(--mut);font-size:.85rem;background:var(--soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:500}
+.b-ok{background:#e6f4ec;color:var(--ok)} .b-warn{background:#fdf0e3;color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav aria-label="Primary">
+    <div class="brand">◆ Aurora Admin</div>
+    <a href="#" aria-current="page">Overview</a><a href="#">Orders</a><a href="#">Customers</a><a href="#">Products</a><a href="#">Reports</a><a href="#">Settings</a>
+    <p style="margin-top:26px;font-size:.82rem"><a href="../index.html" style="padding:0">← Back to portfolio</a></p>
+  </nav>
+  <main>
+    <h1>Overview</h1>
+    <p class="sub">Store performance — last 30 days (demo data).</p>
+    <div class="stats">
+      <div class="stat"><div class="k">Revenue</div><div class="v">$48,290</div><div class="up">▲ 12.4% vs. prior period</div></div>
+      <div class="stat"><div class="k">Orders</div><div class="v">1,284</div><div class="up">▲ 8.1%</div></div>
+      <div class="stat"><div class="k">Conversion</div><div class="v">3.42%</div><div class="down">▼ 0.3 pts — review checkout</div></div>
+      <div class="stat"><div class="k">Avg. order value</div><div class="v">$37.61</div><div class="up">▲ 4.0%</div></div>
+    </div>
+    <div class="panel chart">
+      <h2>Weekly revenue</h2>
+      <div class="bars" role="img" aria-label="Bar chart of weekly revenue: week 1 $8,200; week 2 $10,400; week 3 $9,300; week 4 $12,900; week 5 $11,200; week 6 $13,480">
+        <div class="bar" style="height:55%"><span>W1</span></div><div class="bar" style="height:72%"><span>W2</span></div>
+        <div class="bar" style="height:64%"><span>W3</span></div><div class="bar" style="height:92%"><span>W4</span></div>
+        <div class="bar" style="height:79%"><span>W5</span></div><div class="bar" style="height:100%"><span>W6</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <table>
+        <caption>Top products</caption>
+        <thead><tr><th>Product</th><th>Status</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+        <tbody>
+          <tr><td>Aurora UI Kit — Pro</td><td><span class="badge b-ok">Active</span></td><td class="num">412</td><td class="num">$53,148</td></tr>
+          <tr><td>Design tokens add-on</td><td><span class="badge b-ok">Active</span></td><td class="num">365</td><td class="num">$14,235</td></tr>
+          <tr><td>Icon pack — Essentials</td><td><span class="badge b-warn">Low stock</span></td><td class="num">289</td><td class="num">$5,491</td></tr>
+          <tr><td>Dashboard template</td><td><span class="badge b-ok">Active</span></td><td class="num">218</td><td class="num">$10,682</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>
