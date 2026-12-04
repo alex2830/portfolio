@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Design Systems — Governance at Scale · Case Study · Alex Burdier</title>
+<meta name="description" content="Case study: governed components and token pipelines for the Backyard V3 design system at Lowe's — internal applications across the vendor, pricing and promotions divisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--acc-d:#1f56e0;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+.cta{display:inline-block;margin-top:22px;background:var(--acc);color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:500}
+.cta:hover{background:var(--acc-d)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px} h3{margin:22px 0 8px}
+p{max-width:720px} ul{max-width:720px} ol{max-width:720px}
+figure{margin:24px 0}
+.wf{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:22px;overflow-x:auto}
+.wf svg text{font-family:"Roboto",sans-serif;fill:#8a93a3}
+figcaption{color:var(--mut);font-size:.95rem;margin-top:10px;max-width:720px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:18px 22px;max-width:760px}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Case Study · Design Systems</div>
+  <h1>Enterprise Design Systems — Governance at Scale</h1>
+  <p class="lede">Nearly five years at Lowe's designing internal applications across the vendor, pricing and promotions divisions — and building governed components for Backyard V3, the design system those applications share.</p>
+  <div class="meta"><span>Role: UX/UI Designer — Design Systems &amp; Internal Tools</span><span>System: Backyard V3</span><span>Divisions: Vendor · Pricing · Promotions</span><span>Stack: Tokens, CSS, React</span></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The problem</h2>
+  <p>Enterprise internal tools grow team by team. Vendor, pricing and promotions each ship applications their own associates depend on daily — and without a shared system, every team rebuilds the same tables, forms and dashboards a little differently. The cost is not just visual: inconsistent patterns mean associates relearn every tool, accessibility fixes get made five times or never, and a change in one product silently diverges from the rest.</p>
+  <p>The work was to make the shared layer boring in the best sense: one token source, governed components, and rules a product team can follow without a design review for every screen.</p>
+  <div class="note"><strong>A note on materials:</strong> the applications themselves are internal, so this case study describes the system work in words only — no screens. A public, working sample of the same approach is the <a href="https://alex2830.github.io/mini-design-system-Public/examples/">Aurora mini design system</a> below.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How the system is put together</h2>
+  <figure>
+    <div class="wf">
+    <svg width="720" height="240" viewBox="0 0 760 240" role="img" aria-label="Diagram: design tokens flow into governed components, which flow into the internal applications">
+      <rect x="10" y="70" width="170" height="100" rx="10" fill="#fff" stroke="#c3c9d4" stroke-width="2"/>
+      <text x="95" y="112" text-anchor="middle" font-size="14">DESIGN TOKENS</text>
+      <text x="95" y="134" text-anchor="middle" font-size="11">color · type · spacing</text>
+      <text x="95" y="150" text-anchor="middle" font-size="11">light / dark</text>
+      <rect x="295" y="70" width="170" height="100" rx="10" fill="#fff" stroke="#c3c9d4" stroke-width="2"/>
+      <text x="380" y="112" text-anchor="middle" font-size="14">COMPONENTS</text>
+      <text x="380" y="134" text-anchor="middle" font-size="11">governed · accessible</text>
+      <text x="380" y="150" text-anchor="middle" font-size="11">documented states</text>
+      <rect x="580" y="70" width="170" height="100" rx="10" fill="#fff" stroke="#c3c9d4" stroke-width="2"/>
+      <text x="665" y="112" text-anchor="middle" font-size="14">APPLICATIONS</text>
+      <text x="665" y="134" text-anchor="middle" font-size="11">vendor · pricing</text>
+      <text x="665" y="150" text-anchor="middle" font-size="11">promotions tooling</text>
+      <line x1="184" y1="120" x2="291" y2="120" stroke="#9aa3b2" stroke-width="2"/>
+      <polygon points="291,120 281,114 281,126" fill="#9aa3b2"/>
+      <line x1="469" y1="120" x2="576" y2="120" stroke="#9aa3b2" stroke-width="2"/>
+      <polygon points="576,120 566,114 566,126" fill="#9aa3b2"/>
+      <text x="380" y="42" text-anchor="middle" font-size="12">ONE SOURCE OF TRUTH, THREE LAYERS</text>
+    </svg>
+    </div>
+    <figcaption>Tokens define the primitives once; components consume only tokens; applications compose only governed components. A brand or accessibility change lands in one place and propagates.</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Tokens first.</strong> Color, typography and spacing defined as named tokens (with light and dark values), so no screen hard-codes a hex value ever again.</li>
+    <li><strong>Governed components.</strong> The recurring enterprise patterns — data tables, filter bars, steppers, upload zones, status systems — built once, with every state documented: default, hover, focus, error, disabled, empty.</li>
+    <li><strong>Governance, not gatekeeping.</strong> Contribution rules, naming conventions and a review path, so teams can extend the system without forking it.</li>
+    <li><strong>Adoption in real products.</strong> The components were proven inside the vendor, pricing and promotions applications I designed — data-dense tools where consistency is a daily-usability issue, not a style preference.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Key design decisions</h2>
+  <ul>
+    <li><strong>Data density is a feature.</strong> Internal users live in tables and forms all day; the system optimizes for scanability, keyboard flow and error recovery over visual novelty.</li>
+    <li><strong>Accessibility is a token-level decision.</strong> Contrast pairs and focus states are fixed in the token/component layer, so individual screens inherit compliance instead of re-litigating it.</li>
+    <li><strong>Status is a language.</strong> One governed vocabulary of status colors and pills across applications, so an associate moving between tools reads state the same way everywhere.</li>
+    <li><strong>Design and code stay in sync.</strong> Tokens live as data (CSS custom properties and JSON) consumed by both the design files and the front end — the same discipline I use in the public Aurora system.</li>
+  </ul>
+  <p><a class="cta" href="https://alex2830.github.io/mini-design-system-Public/examples/">See the public sample — Aurora, live</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="logos.html">← Previous case study: Logo Design</a> · <a href="../index.html">Portfolio home</a>
+</div></footer>
+</body>
+</html>
