@@ -121,5 +121,6 @@ btn.onclick=()=>{inNow=!inNow;btn.textContent=inNow?'CLOCK OUT':'CLOCK IN';btn.c
 function tick(){const d=new Date();const t=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});document.getElementById('clock').textContent=t;document.getElementById('sb-time').textContent=t;document.getElementById('date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
 tick();setInterval(tick,15000);
 </script>
+<style>.proto-nav{max-width:1060px;margin:26px auto 0;padding:18px 22px 40px;color:#68707d;font-size:.92rem;border-top:1px solid #e4e7ee;font-family:Roboto,system-ui,sans-serif}.proto-nav a{color:#2f6bff}</style><nav class="proto-nav"><a href="../case-studies/diner.html">All American Diner case study</a> · <a href="dashboard.html">Next prototype: Supervisor Dashboard →</a> · <a href="../index.html">Portfolio home</a></nav>
 </body>
 </html>

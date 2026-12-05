@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonamaison — Live Demo · Alex Burdier</title>
+<meta name="description" content="Live recreation of the Bonamaison homepage: gallery-first B2B showcase for a Brazilian designer-furniture brand — hero, designer spotlight, lifestyle, the Vitrine catalogue and the contact funnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#191919;--mut:#6d6d6d;--line:#e3e3e3}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);background:#fff}
+.demo-bar{background:#111827;color:#dbe4f0;font-size:.85rem;text-align:center;padding:9px 14px}
+.demo-bar a{color:#8db4ff}
+header.site{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:26px;padding:13px 26px}
+header.site b{letter-spacing:.34em;font-weight:900;font-size:1rem}
+header.site nav{display:flex;gap:22px;margin-left:auto;font-size:.9rem}
+header.site nav a{color:var(--ink);text-decoration:none}
+header.site nav a:hover{text-decoration:underline}
+.band{background-image:url(../case-studies/img/bonamaison-home.jpg);background-size:100% auto;background-repeat:no-repeat;width:100%}
+.band.hero{height:min(62vw,560px);background-position:50% 0%}
+.band.spotlight{height:min(58vw,520px);background-position:50% 11.5%}
+.band.lazer{height:min(72vw,640px);background-position:50% 24%}
+.band.vitrine{height:min(150vw,1250px);background-position:50% 41%}
+.band.contato{height:min(52vw,470px);background-position:50% 86.5%}
+.band.rodape{height:min(84vw,760px);background-position:50% 100%}
+.contact{max-width:1060px;margin:0 auto;padding:8px 22px 30px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+.contact h2{font-size:1.7rem;font-weight:900;letter-spacing:.02em;color:#c9c9c9;margin:10px 0 4px;line-height:1.15}
+.contact form{display:flex;flex-direction:column;gap:9px}
+.contact label{font-size:.72rem;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.contact input,.contact textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#f4f4f4}
+.contact button{align-self:flex-end;background:#fff;border:1px solid var(--ink);padding:9px 26px;font:inherit;font-weight:700;cursor:pointer}
+.contact button:hover{background:var(--ink);color:#fff}
+.proto-nav{max-width:1060px;margin:0 auto;padding:20px 22px 44px;color:var(--mut);font-size:.92rem;border-top:1px solid var(--line)}
+.proto-nav a{color:#2f6bff}
+</style>
+</head>
+<body>
+<div class="demo-bar">Live demo — a working recreation of the Bonamaison homepage from the case study. <a href="../case-studies/bonamaison.html">Read the case study</a></div>
+
+<header class="site">
+  <b>BONAMAISON</b>
+  <nav>
+    <a href="#inicio">Início</a><a href="#designers">Designers</a><a href="#vitrine">Vitrine</a><a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<div class="band hero" id="inicio" role="img" aria-label="Interior photography hero — dining space with designer furniture"></div>
+<div class="band spotlight" id="designers" role="img" aria-label="Designer spotlight — Brasileiro, Índio da Costa, and a green-wall interior"></div>
+<div class="band lazer" role="img" aria-label="Lazer e Bem Estar — outdoor lifestyle furniture"></div>
+<div class="band vitrine" id="vitrine" role="img" aria-label="Vitrine — the monochrome product catalogue grid"></div>
+<div class="band contato" role="img" aria-label="Bem vindo ao nosso universo — contact banner"></div>
+
+<section class="contact" id="contato">
+  <div>
+    <h2>BEM VINDO<br>AO NOSSO<br>UNIVERSO</h2>
+    <p style="color:var(--mut)">Fale com a gente — T +55 11 2592 4881</p>
+  </div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='ENVIADO ✓'">
+    <label>Nome <input required type="text" name="nome"></label>
+    <label>E-mail <input required type="email" name="email"></label>
+    <label>Assunto <input type="text" name="assunto"></label>
+    <label>Mensagem <textarea rows="3" name="mensagem"></textarea></label>
+    <button type="submit">ENVIAR</button>
+  </form>
+</section>
+
+<div class="band rodape" role="img" aria-label="Giant-type footer — Portfolio, News and Events, Designers, Contato, Newsletter"></div>
+
+<nav class="proto-nav">
+  <a href="dashboard.html">← Previous prototype: Supervisor Dashboard</a> ·
+  <a href="../case-studies/bonamaison.html">Bonamaison case study</a> ·
+  <a href="checkout.html">Next prototype: Checkout Flow →</a> ·
+  <a href="../index.html">Portfolio home</a>
+</nav>
+</body>
+</html>
