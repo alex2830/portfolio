@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI — Designing Agent Workflows People Can Trust · Case Study · Alex Burdier</title>
+<meta name="description" content="Case study: designing agentic AI workflows — plan-first transparency, narrated tool use, human approval checkpoints and auditable summaries — with a working simulated prototype. The AI behind the pattern is deliberately not the subject.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px}
+p{max-width:720px} ul{max-width:720px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:18px 22px;max-width:760px}
+.demo{display:inline-block;background:var(--acc);color:#fff;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Case Study · Agentic AI / Conversational UX</div>
+  <h1>Agentic AI — Workflows People Can Actually Trust</h1>
+  <p class="lede">My recent work sits where UX meets AI: evaluating conversational experiences and agentic workflows — systems that don't just answer, but plan, use tools and act. This case study is about the design problem that decides whether people adopt them: <strong>an agent that acts must be more legible than an agent that talks.</strong> The prototype below demonstrates the pattern end to end. Which AI powers a given deployment is a vendor detail; the trust pattern is the design.</p>
+  <div class="meta"><span>Role: UX Designer · AI Quality Experience Analyst</span><span>Focus: Agent transparency, checkpoints, auditability</span><span>Background: Conversational UX (4 yrs) · AI output evaluation</span><span>Deliverable: Working simulated prototype</span></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The design problem</h2>
+  <p>A chat answer can be wrong harmlessly. An agent action — an email sent, a file changed, a payment queued — can be wrong <em>expensively</em>. Yet most agent interfaces hide the work: a spinner, then a result, then a shrug when something's off. People respond rationally: they stop delegating anything that matters. The design task is to make delegation feel safer than doing it yourself.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The pattern — four commitments</h2>
+  <ul><li><strong>Plan before action.</strong> The agent publishes its steps — what it will do, with which tools — before it touches anything. A plan the user can read is a plan the user can correct, cheaply, while correction is still free.</li><li><strong>Narration while working.</strong> Every step reports its state (running, done, waiting) and its tool, in plain language. Silence is where anxiety lives; the interface fills it with facts.</li><li><strong>Approval checkpoints at the point of no return.</strong> Reversible steps flow; irreversible ones — sending, deleting, paying — stop and ask, showing exactly what is about to happen. Holding is always offered, and holding is always safe.</li><li><strong>An auditable summary at the end.</strong> What was done, what was held, what needs the human — written down, reviewable later. Trust that can't be audited isn't trust; it's faith.</li></ul>
+  <p>These commitments come straight out of evaluating agent behaviour for a living: the failures I graded were rarely "the model was dumb" — they were "the human couldn't see, stop, or verify what happened." That is a design failure, and it is fixable by design.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Run the prototype</h2>
+  <p>Give the console a goal and watch the pattern work: plan first, steps narrated, a hard stop before the emails send — approve it or hold it, and read the summary either way.</p>
+  <p><a class="demo" href="../prototypes/agent-console.html">Open the Agent Console →</a></p>
+  <div class="note" style="margin-top:18px"><strong>Note:</strong> the run is simulated in the browser — deliberately. The case study is about the interaction pattern, and the pattern must be judgeable without a backend, a vendor, or a sales pitch. Client and model specifics from my professional AI work stay confidential, as they should.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="ui-design.html">← Previous case study: UI Design — Meridian Bank</a> · <a href="../index.html">Portfolio home</a><br><span style="font-size:.85rem">© 2026 Alex Camarena Burdier. All rights reserved — this case study may not be copied or republished without written permission.</span>
+</div></footer>
+</body>
+</html>

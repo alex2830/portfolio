@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Design — Meridian Bank Mobile App · Case Study · Alex Burdier</title>
+<meta name="description" content="Case study: a mobile banking UI designed end to end — hierarchy, type scale, component states and thumb-zone ergonomics — delivered as a working interactive prototype for a fictional bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px}
+p{max-width:720px} ul{max-width:720px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:18px 22px;max-width:760px}
+.demo{display:inline-block;background:var(--acc);color:#fff;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Case Study · UI Design</div>
+  <h1>UI Design — Meridian Bank, a Mobile Banking App</h1>
+  <p class="lede">The UX cases in this portfolio show systems and flows; this one is about the surface itself — the UI craft of a banking app: what the eye lands on first, what the thumb can reach, and how every state looks when money is on the line. Meridian Bank is a fictional bank created for this study, and the prototype is fully interactive.</p>
+  <div class="meta"><span>Role: UI Designer (concept, visual system, prototype)</span><span>Surface: Mobile app · 375px</span><span>Type: Roboto · Scale 12/14/16/20/32</span><span>Deliverable: Working prototype</span></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The design problem</h2>
+  <p>Banking apps fail visually in a predictable way: everything shouts at once — balances, offers, alerts, products — until the one number the person opened the app for is buried. The UI brief I set myself: <strong>the balance is the headline, the four actions are the subhead, and everything else waits its turn.</strong> Calm is a feature when the subject is money.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Decisions</h2>
+  <ul><li><strong>Hierarchy by weight, not decoration.</strong> One gradient card carries the balance at 32px; actions sit in a flat 4-up row; history is quiet 14px rows. The eye's path is designed, not hoped for.</li><li><strong>Thumb-zone ergonomics.</strong> Send, Request, Cards and Activity live in the lower two-thirds; the tab bar never moves. One hand, one thumb, no re-gripping.</li><li><strong>States are designed, not implied.</strong> The card freeze is the clearest example: ACTIVE and FROZEN are different worlds — label, colour and consequence text all change, because "did it freeze?" is a question the UI must answer instantly.</li><li><strong>Money typography.</strong> Amounts are always tabular, right-aligned and signed with colour used sparingly — green only for in, never for decoration.</li><li><strong>One accent, used with discipline.</strong> A single blue (#2F6BFF) does every interactive job; the navy gradient is reserved for the two moments of brand (balance card, the card itself).</li><li><strong>Trust through restraint.</strong> No banners, no upsell carousel, no red badges begging for attention — a bank that respects the user's attention earns the user's money.</li></ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Try the prototype</h2>
+  <p>Freeze the card. Send the money. Switch the tabs. Every control in the phone works, including the confirmation state after a transfer.</p>
+  <p><a class="demo" href="../prototypes/meridian-bank.html">Open the live prototype →</a></p>
+  <div class="note" style="margin-top:18px"><strong>Honesty note:</strong> Meridian Bank is fictional and every figure is sample data, created to show UI design — the same way an agency presents a concept. The craft being judged is the interface itself: hierarchy, type, spacing, states and motion.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="documentaries.html">← Previous case study: Documentary Films</a> · <a href="agentic-ai.html">Next case study: Agentic AI →</a> · <a href="../index.html">Portfolio home</a><br><span style="font-size:.85rem">© 2026 Alex Camarena Burdier. All rights reserved — this case study may not be copied or republished without written permission.</span>
+</div></footer>
+</body>
+</html>

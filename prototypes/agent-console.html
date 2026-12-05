@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Console — Agentic Workflow Prototype · Alex Burdier</title>
+<meta name="description" content="Interactive prototype of an agentic AI workflow console: goal, plan, tool steps, a human approval checkpoint and an auditable summary. Simulated run — no live AI connected.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;background:#0e1424;color:#e8ecf5;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 50px}
+h1{font-size:1.5rem;margin:0 0 4px} .sub{color:#9aa7c2;font-size:.94rem;max-width:720px}
+.grid{display:grid;grid-template-columns:250px 1fr;gap:16px;margin-top:22px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:#151d31;border:1px solid #263354;border-radius:16px;padding:18px}
+.panel h3{margin:0 0 12px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:#9aa7c2}
+.goal{width:100%;background:#0e1424;border:1px solid #33477a;color:#e8ecf5;border-radius:12px;padding:12px;font:inherit}
+.run{width:100%;margin-top:12px;background:#2f6bff;border:none;color:#fff;border-radius:12px;padding:13px;font:inherit;font-weight:700;cursor:pointer}
+.run:disabled{opacity:.5;cursor:default}
+.ex{display:block;width:100%;text-align:left;background:#1b2742;border:1px solid #263354;color:#c6d2ea;border-radius:10px;padding:10px 12px;margin-bottom:8px;font:inherit;font-size:.88rem;cursor:pointer}
+.ex:hover{border-color:#2f6bff}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #22304f}
+.step:last-child{border-bottom:none}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #33477a;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#9aa7c2;margin-top:2px}
+.step.running .dot{border-color:#2f6bff;color:#2f6bff}
+.step.done .dot{border-color:#2fbf71;background:#2fbf71;color:#fff}
+.step.wait .dot{border-color:#f5b942;background:#f5b942;color:#111}
+.step .t{font-weight:500}.step .s{font-size:.85rem;color:#9aa7c2}
+.chip{display:inline-block;background:#1b2742;border:1px solid #263354;border-radius:999px;padding:2px 10px;font-size:.75rem;color:#9aa7c2;margin-top:4px}
+.approve{display:none;margin-top:10px;background:#2a2113;border:1px solid #f5b942;border-radius:12px;padding:14px}
+.approve p{margin:0 0 10px;font-size:.92rem}
+.approve button{border:none;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;margin-right:8px}
+#yes{background:#f5b942;color:#111} #no{background:#263354;color:#e8ecf5}
+.summary{display:none;background:#12291c;border:1px solid #2fbf71;border-radius:12px;padding:16px;margin-top:14px}
+.summary h4{margin:0 0 6px}.summary ul{margin:6px 0 0;padding-left:18px;font-size:.92rem}
+.empty{color:#9aa7c2;font-size:.94rem}
+footer{margin-top:22px;color:#9aa7c2;font-size:.85rem}
+a{color:#7ea6ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Agent Console — an agentic workflow, designed for trust</h1>
+  <p class="sub">Give the agent a goal. It shows its plan before it acts, narrates every step, and <strong>stops for your approval</strong> before anything irreversible. Simulated run — no live AI is connected; the point is the interface and the trust pattern, not the model behind it.</p>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>Goal</h3>
+      <textarea class="goal" id="goal" rows="3">Prepare my Monday: pull the week's invoices, draft the follow-ups, and get the summary ready before 9 AM.</textarea>
+      <button class="run" id="run">Run the agent</button>
+      <h3 style="margin-top:20px">Example goals</h3>
+      <button class="ex" data-g="Prepare my Monday: pull the week's invoices, draft the follow-ups, and get the summary ready before 9 AM.">Monday prep</button>
+      <button class="ex" data-g="Audit my inbox for anything that needs a reply today and draft the answers for my review.">Inbox audit</button>
+      <button class="ex" data-g="Research three venues for the team offsite and compare prices in a table.">Venue research</button>
+    </div>
+
+    <div class="panel">
+      <h3>Plan &amp; execution</h3>
+      <div id="steps"><p class="empty">No run yet. The agent will publish its plan here first — steps, tools and checkpoints — before it touches anything.</p></div>
+      <div class="approve" id="approve">
+        <p>⏸ <strong>Approval checkpoint.</strong> The agent is about to send 3 follow-up emails on your behalf. Nothing has been sent yet. Review the drafts?</p>
+        <button id="yes">Approve &amp; send</button><button id="no">Hold — keep as drafts</button>
+      </div>
+      <div class="summary" id="summary">
+        <h4>✓ Run complete — summary</h4>
+        <div id="sumtext"></div>
+        <ul><li>Every step, tool call and decision is in the run log — auditable after the fact.</li><li>Nothing irreversible happened without your approval.</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>Designed &amp; built by Alex Burdier · Agentic AI case study · Interactive prototype — the run is simulated and no AI service is named or connected, by design.<br><a href="../case-studies/agentic-ai.html">Read the Agentic AI case study</a> · <a href="../index.html">Portfolio home</a></footer>
+</div>
+
+<script>
+const plan=[
+ {t:'Understand the goal',s:'Parse the request into outcomes, deadlines and constraints.',tool:'planner'},
+ {t:'Gather the week\u2019s invoices',s:'Search mail and files for invoices dated this week; extract amounts and due dates.',tool:'mail · files'},
+ {t:'Draft the follow-ups',s:'Write a follow-up for each unpaid invoice, in your tone, addressed to the right contact.',tool:'composer'},
+ {t:'Send the follow-ups',s:'External action — irreversible once sent.',tool:'mail · send',gate:true},
+ {t:'Build the Monday summary',s:'One page: cash in, cash out, what needs you today.',tool:'documents'}
+];
+const box=document.getElementById('steps'),runBtn=document.getElementById('run'),appr=document.getElementById('approve'),sum=document.getElementById('summary'),sumtext=document.getElementById('sumtext');
+let sent=false;
+document.querySelectorAll('.ex').forEach(b=>b.addEventListener('click',()=>{document.getElementById('goal').value=b.dataset.g;}));
+function el(step){const d=document.createElement('div');d.className='step';d.innerHTML='<div class="dot">•</div><div><div class="t">'+step.t+'</div><div class="s">'+step.s+'</div><span class="chip">'+step.tool+'</span>'+(step.gate?'<span class="chip" style="border-color:#f5b942;color:#f5b942">approval required</span>':'')+'</div>';return d;}
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+runBtn.addEventListener('click',async()=>{
+ runBtn.disabled=true;sum.style.display='none';appr.style.display='none';box.innerHTML='';
+ const nodes=plan.map(s=>{const n=el(s);box.appendChild(n);return n;});
+ for(let i=0;i<plan.length;i++){
+   const n=nodes[i];n.classList.add('running');n.querySelector('.dot').textContent='…';
+   await wait(1100);
+   if(plan[i].gate){
+     n.classList.remove('running');n.classList.add('wait');n.querySelector('.dot').textContent='!';
+     appr.style.display='block';
+     sent=await new Promise(res=>{document.getElementById('yes').onclick=()=>res(true);document.getElementById('no').onclick=()=>res(false);});
+     appr.style.display='none';
+     n.querySelector('.s').textContent=sent?'Approved by you — 3 follow-ups sent.':'Held by you — drafts saved, nothing sent.';
+   }
+   n.classList.remove('running','wait');n.classList.add('done');n.querySelector('.dot').textContent='✓';
+ }
+ sumtext.textContent=sent?'Invoices found: 4 · Follow-ups sent: 3 (approved by you) · Summary ready for 9 AM.':'Invoices found: 4 · Follow-ups held as drafts (your call) · Summary ready for 9 AM.';
+ sum.style.display='block';runBtn.disabled=false;runBtn.textContent='Run it again';
+});
+</script>
+</body>
+</html>

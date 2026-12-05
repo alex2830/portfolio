@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Bank — Mobile UI Prototype · Alex Burdier</title>
+<meta name="description" content="Interactive mobile banking UI prototype designed and built by Alex Burdier: overview, cards with a working freeze toggle, transfers with a real flow, and activity. Fictional bank, sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;background:#e8edf6;color:#111827;line-height:1.5}
+.stage{max-width:1080px;margin:0 auto;padding:34px 20px 50px;display:grid;grid-template-columns:1fr 375px;gap:36px;align-items:start}
+@media(max-width:820px){.stage{grid-template-columns:1fr}.phone{margin:0 auto}}
+h1{font-size:1.9rem;margin:0 0 8px;line-height:1.15} .lede{color:#5b6472;max-width:480px}
+.notes{background:#fff;border:1px solid #dde3ee;border-radius:14px;padding:16px 20px;max-width:480px;margin-top:18px}
+.notes li{margin-bottom:6px;font-size:.95rem}
+.stage>*{min-width:0}
+.phone{width:100%;max-width:375px;background:#0b1220;border-radius:44px;padding:12px;box-shadow:0 24px 60px rgba(11,18,32,.35)}
+.screen{background:#f6f8fc;border-radius:34px;overflow:hidden;height:720px;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:.78rem;font-weight:700}
+.hd{padding:8px 22px 14px;display:flex;justify-content:space-between;align-items:center}
+.hd .who{font-size:.82rem;color:#5b6472}.hd .nm{font-weight:900;font-size:1.05rem}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2f6bff,#13b8f2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.view{flex:1;overflow-y:auto;padding:0 18px 14px;display:none}.view.on{display:block}
+.bal{background:linear-gradient(135deg,#0b2a5b,#2f6bff);color:#fff;border-radius:20px;padding:20px}
+.bal .lab{font-size:.8rem;opacity:.85}.bal .amt{font-size:2rem;font-weight:900;margin:2px 0}.bal .sub{font-size:.82rem;opacity:.85}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.qa button{background:#fff;border:1px solid #e2e5ec;border-radius:14px;padding:12px 4px;font:inherit;font-size:.74rem;font-weight:700;color:#0b2a5b;cursor:pointer}
+.qa .ic{display:block;font-size:1.1rem;margin-bottom:4px}
+.h{font-weight:900;font-size:.95rem;margin:14px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e8ebf2;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.row .l{display:flex;gap:11px;align-items:center}.row .ic{width:36px;height:36px;border-radius:10px;background:#eef4ff;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.row .t{font-weight:700;font-size:.9rem}.row .s{font-size:.78rem;color:#5b6472}
+.pos{color:#12805c;font-weight:700}.neg{font-weight:700}
+.card3d{background:linear-gradient(135deg,#111827,#374151);color:#fff;border-radius:20px;padding:20px;height:200px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:14px}
+.card3d .num{font-size:1.15rem;letter-spacing:.14em}
+.switch{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e8ebf2;border-radius:14px;padding:14px;margin-bottom:8px}
+.tgl{width:52px;height:30px;border-radius:999px;background:#2fbf71;border:none;cursor:pointer;position:relative;flex:none}
+.tgl::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.tgl.off{background:#c3cad6}.tgl.off::after{right:25px}
+input,select{width:100%;padding:13px;border:1px solid #d5dbe7;border-radius:12px;font:inherit;background:#fff;margin-bottom:10px}
+.go{width:100%;background:#2f6bff;color:#fff;border:none;border-radius:12px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
+.ok{display:none;background:#e7f8ef;border:1px solid #2fbf71;color:#0d5c3f;border-radius:12px;padding:13px;font-size:.9rem;margin-top:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e5ec;padding:10px 6px 16px}
+.tabs button{background:none;border:none;font:inherit;font-size:.72rem;font-weight:700;color:#8a93a5;cursor:pointer}
+.tabs button.on{color:#2f6bff}.tabs .ic{display:block;font-size:1.15rem;margin-bottom:2px}
+footer{grid-column:1/-1;color:#5b6472;font-size:.85rem}
+a{color:#2f6bff}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div>
+    <h1>Meridian Bank — mobile banking UI</h1>
+    <p class="lede">A UI-design concept for a fictional bank, designed and built as a working prototype: the overview, a card you can actually freeze, a transfer flow that completes, and the activity feed — one thumb, one hand, no hunting.</p>
+    <div class="notes"><strong>Design decisions on show</strong>
+      <ul>
+        <li><strong>Hierarchy by weight, not decoration:</strong> balance first, actions second, history third — the order people actually scan.</li>
+        <li><strong>Four primary actions, always in reach</strong> of the thumb zone; everything else lives behind tabs.</li>
+        <li><strong>States are designed, not implied:</strong> frozen card, sending, sent — each has its own unmistakable visual.</li>
+        <li><strong>Type scale 12/14/16/20/32</strong> on Roboto; money always tabular and right-aligned.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>5G ▂▄▆</span></div>
+    <div class="hd"><div><div class="who">Good morning</div><div class="nm">Alex B.</div></div><div class="avatar">AB</div></div>
+
+    <div class="view on" id="v-home">
+      <div class="bal"><div class="lab">Total balance · Meridian Checking</div><div class="amt">$8,432.17</div><div class="sub">Account ··4821 · Available $8,432.17</div></div>
+      <div class="qa">
+        <button onclick="go('v-send')"><span class="ic">↑</span>Send</button>
+        <button onclick="go('v-send')"><span class="ic">↓</span>Request</button>
+        <button onclick="go('v-cards')"><span class="ic">▣</span>Cards</button>
+        <button onclick="go('v-act')"><span class="ic">☰</span>Activity</button>
+      </div>
+      <div class="h">Recent activity</div>
+      <div class="row"><div class="l"><div class="ic">🛒</div><div><div class="t">Harris Teeter</div><div class="s">Today · Groceries</div></div></div><div class="neg">−$86.40</div></div>
+      <div class="row"><div class="l"><div class="ic">💼</div><div><div class="t">Payroll — Design Studio</div><div class="s">Yesterday · Income</div></div></div><div class="pos">+$2,150.00</div></div>
+      <div class="row"><div class="l"><div class="ic">🏠</div><div><div class="t">Mortgage payment</div><div class="s">Dec 1 · Housing</div></div></div><div class="neg">−$1,850.00</div></div>
+      <div class="h">Savings goal</div>
+      <div class="row"><div class="l"><div class="ic">🎯</div><div><div class="t">Emergency fund</div><div class="s">$3,200 of $5,000 · 64%</div></div></div><div style="font-weight:900;color:#2f6bff">64%</div></div>
+    </div>
+
+    <div class="view" id="v-cards">
+      <div class="card3d"><div style="display:flex;justify-content:space-between"><strong>MERIDIAN</strong><span id="fz" style="font-size:.8rem;opacity:.9">ACTIVE</span></div><div class="num">5312&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4821</div><div style="display:flex;justify-content:space-between;font-size:.82rem"><span>ALEX BURDIER</span><span>09 / 29</span></div></div>
+      <div class="switch"><div><div class="t" style="font-weight:700">Card is on</div><div class="s" style="font-size:.8rem;color:#5b6472" id="fzs">Tap to freeze instantly</div></div><button class="tgl" id="tgl" aria-label="Freeze card"></button></div>
+      <div class="row"><div class="l"><div class="ic">📍</div><div><div class="t">ATM near you</div><div class="s">Harris Teeter · 0.4 mi · No fee</div></div></div><div>›</div></div>
+      <div class="row"><div class="l"><div class="ic">🌍</div><div><div class="t">International use</div><div class="s">On · No foreign transaction fee</div></div></div><div>›</div></div>
+      <div class="row"><div class="l"><div class="ic">🔔</div><div><div class="t">Spend alerts</div><div class="s">On · Over $100</div></div></div><div>›</div></div>
+    </div>
+
+    <div class="view" id="v-send">
+      <div class="h" style="margin-top:4px">Send money</div>
+      <label style="font-size:.82rem;font-weight:700">From</label>
+      <select><option>Meridian Checking ··4821 — $8,432.17</option><option>Meridian Savings ··9034 — $3,200.00</option></select>
+      <label style="font-size:.82rem;font-weight:700">To</label>
+      <select id="to"><option>Jordan M. — ··2210</option><option>Taylor R. — ··7745</option><option>Property Manager — Rent</option></select>
+      <label style="font-size:.82rem;font-weight:700">Amount</label>
+      <input id="amt" type="number" value="150" min="1">
+      <button class="go" id="send">Send now</button>
+      <div class="ok" id="ok"></div>
+    </div>
+
+    <div class="view" id="v-act">
+      <div class="h" style="margin-top:4px">Activity — December</div>
+      <div class="row"><div class="l"><div class="ic">🛒</div><div><div class="t">Harris Teeter</div><div class="s">Dec 5 · Groceries</div></div></div><div class="neg">−$86.40</div></div>
+      <div class="row"><div class="l"><div class="ic">⛽</div><div><div class="t">Shell — Fuel</div><div class="s">Dec 4 · Transport</div></div></div><div class="neg">−$41.18</div></div>
+      <div class="row"><div class="l"><div class="ic">💼</div><div><div class="t">Payroll — Design Studio</div><div class="s">Dec 4 · Income</div></div></div><div class="pos">+$2,150.00</div></div>
+      <div class="row"><div class="l"><div class="ic">📱</div><div><div class="t">Mobile carrier</div><div class="s">Dec 2 · Utilities</div></div></div><div class="neg">−$65.00</div></div>
+      <div class="row"><div class="l"><div class="ic">🏠</div><div><div class="t">Mortgage payment</div><div class="s">Dec 1 · Housing</div></div></div><div class="neg">−$1,850.00</div></div>
+      <div class="row"><div class="l"><div class="ic">🎨</div><div><div class="t">Logo Design Masters — client</div><div class="s">Nov 30 · Income</div></div></div><div class="pos">+$550.00</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="on" data-v="v-home"><span class="ic">⌂</span>Home</button>
+      <button data-v="v-cards"><span class="ic">▣</span>Cards</button>
+      <button data-v="v-send"><span class="ic">↑</span>Send</button>
+      <button data-v="v-act"><span class="ic">☰</span>Activity</button>
+    </div>
+  </div></div>
+
+  <footer>Designed &amp; built by Alex Burdier · UI Design case study · Meridian Bank is fictional and all data is sample data, shown for design purposes.<br><a href="../case-studies/ui-design.html">Read the UI Design case study</a> · <a href="../index.html">Portfolio home</a></footer>
+</div>
+
+<script>
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===id));}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+const tgl=document.getElementById('tgl');
+tgl.addEventListener('click',()=>{const off=tgl.classList.toggle('off');document.getElementById('fz').textContent=off?'FROZEN':'ACTIVE';document.getElementById('fzs').textContent=off?'Frozen — all payments declined':'Tap to freeze instantly';});
+document.getElementById('send').addEventListener('click',()=>{
+ const a=parseFloat(document.getElementById('amt').value||'0');const to=document.getElementById('to').value;const ok=document.getElementById('ok');
+ if(a<=0){ok.style.display='block';ok.textContent='Enter an amount above $0.';return;}
+ ok.style.display='block';ok.textContent='✓ Sent $'+a.toFixed(2)+' to '+to+'. Arrives instantly · No fee.';});
+</script>
+</body>
+</html>
