@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsightDeck — DCT's Chart Language as Open Components · Case Study · Alex Burdier</title>
+<meta name="description" content="Case study: the data-visualization patterns of the DCT merchandising dashboard — budget donuts, trend cards, sortable tables — rebuilt as open components with a live demo and sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--acc-d:#1f56e0;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+.cta{display:inline-block;margin-top:22px;background:var(--acc);color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:500}
+.cta:hover{background:var(--acc-d)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px}
+p{max-width:720px} ul{max-width:720px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:18px 22px;max-width:760px}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Case Study · Data Visualization</div>
+  <h1>InsightDeck — the DCT Chart Language, Rebuilt as Open Components</h1>
+  <p class="lede">The most valuable thing in the DCT merchandising platform was not any single screen — it was a chart language: every budget drawn as Planned / Available / Used, the same way, at every scale. This project extracts that language into a small open component library, with a live demo running on sample data.</p>
+  <div class="meta"><span>Source: DCT Prioritization Insights (Lowe's, internal)</span><span>Components: Donut · TrendCard · DivisionCard · SegmentStrip · SortableTable</span><span>Vanilla JS + React · Inline SVG</span></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The pattern being extracted</h2>
+  <p>Prioritization Insights served three readers at once. Executives needed totals and direction — answered by trend cards with sparklines. Division leads needed comparison — answered by donut cards in one shared three-blue language. Analysts needed the auditable numbers — answered by the governed table underneath. The design decision that made it work: <strong>one vocabulary at three depths</strong>, so nobody relearns a chart as they drill down.</p>
+  <div class="note"><strong>Why a rebuild?</strong> The original dashboard is an internal tool — its screens live in the <a href="https://github.com/alex2830/LOWES-private-portfolio">private case studies repo</a> (access by invitation). InsightDeck recreates the visualization patterns as open components with clearly-labeled sample data, so the craft is publicly demonstrable without exposing internal figures.</div>
+  <p style="margin-top:20px"><a class="cta" href="https://alex2830.github.io/dataviz-components/examples/">Open the live demo</a></p>
+  <p style="margin-top:16px">Code: <a href="https://github.com/alex2830/dataviz-components">github.com/alex2830/dataviz-components</a> · The original product: <a href="design-systems.html">Enterprise Design Systems case study</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Design decisions</h2>
+  <ul>
+    <li><strong>Small multiples over hero charts.</strong> The donut survives at 52px in a segment chip and at 110px on a division card — the same three segments, the same colors, so scale never changes meaning.</li>
+    <li><strong>Color is never the only signal.</strong> Every chart carries its numbers in text — legend, labels, and a screen-reader description — because a budget chart that fails without color fails the people who approve budgets.</li>
+    <li><strong>No chart library.</strong> The components are hand-built inline SVG: dependency-free, themeable by tokens, and light enough to drop into any internal tool — the same constraint the original enterprise environment imposed.</li>
+    <li><strong>The table is a visualization too.</strong> Sortable, numeric-aware, with utilization pills — it gets the same design care as the donuts, because it is where the chart's claims get verified.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="ldm-design-system.html">← Previous case study: LDM Design System</a> · <a href="../index.html">Portfolio home</a>
+</div></footer>
+</body>
+</html>
