@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchCard — The Dating Discovery Card Stack as an Open Component · Case Study · Alex Burdier</title>
+<meta name="description" content="Case study: a dating-app discovery card stack — like, pass, the match moment, and an honest end of the stack — rebuilt as an open component with a live demo. From a personal project, name withheld.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--acc-d:#1f56e0;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+.cta{display:inline-block;margin-top:22px;background:var(--acc);color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:500}
+.cta:hover{background:var(--acc-d)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px}
+p{max-width:720px} ul{max-width:720px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:18px 22px;max-width:760px}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Case Study · Component Pattern</div>
+  <h1>MatchCard — the Discovery Card Stack, Rebuilt as an Open Component</h1>
+  <p class="lede">The card stack is the whole grammar of a dating app: one person at a time, a decision in a second, and — rarely — the match moment the entire product exists for. MatchCard extracts that pattern from a dating app I designed, presented here without the product's name.</p>
+  <div class="meta"><span>Source: Personal project — dating app (name withheld)</span><span>Pattern: Discovery card stack</span><span>Vanilla JS + React</span><span>Designed with: Figma</span><span>Built with: HTML · CSS · JavaScript · React (JSX sketch)</span></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The match is a designed state, not an accident</h2>
+  <p>Most discovery UIs treat the match as a popup that interrupts browsing. In the product this pattern comes from, the match is the reward the whole loop points at, so it gets its own designed moment: a banner that names both people, suggests a first message drawn from the other person's interests, and then steps aside — "Keep browsing" returns to the stack exactly where it left off. The rest of the pattern is discipline: a visible counter, a decision history the user can audit, and an end state that admits the stack is finished instead of quietly recycling profiles.</p>
+  <div class="note"><strong>Why unnamed?</strong> The product is a personal project that is not public yet, so this case study presents the interaction pattern only — fictional sample profiles, initials avatars instead of photos, and no product branding.</div>
+  <p style="margin-top:20px"><a class="cta" href="https://alex2830.github.io/matchcard-dating-app/">Open the live demo</a></p>
+  <p style="margin-top:16px">Code: <a href="https://github.com/alex2830/matchcard-dating-app">github.com/alex2830/matchcard-dating-app</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Design decisions</h2>
+  <ul><li><strong>One decision at a time.</strong> A single card owns the screen; the next profile only peeks from behind. Discovery is a sequence of small judgments, and the layout protects each one from comparison with the next.</li><li><strong>The opener is written for you, editable by you.</strong> The match banner suggests a first message built from a shared interest — the blank-box moment is where matches go to die, so the design removes it without sending anything on the user's behalf.</li><li><strong>Decisions stay visible.</strong> A running history line ("Passed on Maya · Liked Jordan") makes the session legible; swiping into a void feels endless, a record feels finite and honest.</li><li><strong>The end of the stack is a real state.</strong> "You've seen everyone nearby — check back later" plus a restart, instead of the infinite-recycle trick. Respecting the user's time is a retention strategy, not a leak.</li></ul>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="visitprep.html">← Previous case study: VisitPrep — Pre-Visit Preparation</a> · <a href="../index.html">Portfolio home</a><br><span style="font-size:.85rem">© 2026 Alex Camarena Burdier. All rights reserved — this case study may not be copied or republished without written permission.</span>
+</div></footer>
+</body>
+</html>
