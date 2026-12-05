@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All American Diner — Employee App · Live Demo · Alex Burdier</title>
+<meta name="description" content="Interactive prototype of the All American Diner staff app: one-tap clock in, weekly schedule, time tracking and team status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17202b;--mut:#68707d;--line:#e4e7ee;--acc:#2f6bff;--good:#1e9e62;--warn:#d97706;--late:#dc2626;--soft:#f4f6fa}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;background:#0e1524;color:#e8ecf3;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:34px 16px 50px}
+h1{font-size:1.3rem;margin:0 0 4px;text-align:center} .sub{color:#9aa7ba;font-size:.92rem;text-align:center;max-width:520px;margin:0 0 26px}
+.phone{width:375px;max-width:94vw;height:720px;max-height:82vh;background:#fff;color:var(--ink);border-radius:38px;border:10px solid #05080e;box-shadow:0 30px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+.statusbar{display:flex;justify-content:space-between;padding:10px 20px 4px;font-size:.75rem;color:var(--mut)}
+.apphead{padding:8px 20px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.apphead .logo{width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:900}
+.apphead b{font-size:1rem} .apphead small{display:block;color:var(--mut);font-weight:400}
+.screen{flex:1;overflow-y:auto;padding:18px 20px}
+.screen[hidden]{display:none}
+.clock{font-size:2.2rem;font-weight:900;text-align:center;margin:6px 0 0}
+.date{text-align:center;color:var(--mut);font-size:.85rem;margin-bottom:16px}
+.bigbtn{width:100%;padding:20px;border:none;border-radius:16px;background:var(--good);color:#fff;font-size:1.15rem;font-weight:700;cursor:pointer}
+.bigbtn.out{background:var(--late)}
+.bigbtn:active{transform:scale(.99)}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.card h3{margin:0 0 8px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--soft);font-size:.93rem}
+.row:last-child{border-bottom:none}
+.pill{font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px}
+.pill.on{background:#e5f5ec;color:var(--good)} .pill.brk{background:#fdf0dc;color:var(--warn)} .pill.late{background:#fde4e4;color:var(--late)} .pill.off{background:#eceff3;color:var(--mut)}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.tabs{display:flex;border-top:1px solid var(--line);background:#fff}
+.tabs button{flex:1;background:none;border:none;padding:11px 0 13px;font:inherit;font-size:.78rem;color:var(--mut);cursor:pointer}
+.tabs button.on{color:var(--acc);font-weight:700}
+.note{color:#9aa7ba;font-size:.82rem;margin-top:22px;text-align:center;max-width:520px}
+a{color:#8db4ff}
+</style>
+</head>
+<body>
+<h1>All American Diner — Employee App</h1>
+<p class="sub">Live prototype of the staff app from the case study: one-tap clock-in, the week's shifts and stations, accumulated hours, and the team view. Sample data — tap around, everything works.</p>
+
+<div class="phone">
+  <div class="statusbar"><span id="sb-time">9:41</span><span>All American Diner</span><span>5G ▰▰▰</span></div>
+  <div class="apphead"><div class="logo">A</div><div><b>Hi, Maria</b><small>Server · Tables</small></div></div>
+
+  <div class="screen" id="s-home">
+    <div class="clock" id="clock">--:--</div>
+    <div class="date" id="date">—</div>
+    <button class="bigbtn" id="clockbtn">CLOCK IN</button>
+    <div class="card"><h3>Next shift</h3>
+      <div class="row"><span>Today · Tables</span><b>11:00 AM – 7:00 PM</b></div>
+      <div class="row"><span>Break</span><b>30 min · unpaid</b></div>
+    </div>
+    <div class="card"><h3>Recent activity</h3>
+      <div class="row"><span>Yesterday — clock out</span><b>7:04 PM</b></div>
+      <div class="row"><span>Yesterday — clock in</span><b>10:58 AM</b></div>
+      <div class="row"><span>Tuesday — hours approved</span><b>8.1 hrs</b></div>
+    </div>
+  </div>
+
+  <div class="screen" id="s-sched" hidden>
+    <div class="card" style="margin-top:0"><h3>This week</h3>
+      <div class="row"><span>Mon · Counter</span><b>9:00 – 5:00</b></div>
+      <div class="row"><span>Tue · Tables</span><b>11:00 – 7:00</b></div>
+      <div class="row"><span>Wed · Off</span><span class="pill off">OFF</span></div>
+      <div class="row"><span>Thu · Booths</span><b>11:00 – 7:00</b></div>
+      <div class="row"><span>Fri · Tables</span><b>11:00 – 7:00</b></div>
+      <div class="row"><span>Sat · Counter</span><b>9:00 – 3:00</b></div>
+      <div class="row"><span>Sun · Off</span><span class="pill off">OFF</span></div>
+    </div>
+    <div class="card"><h3>Requests</h3>
+      <div class="row"><span>Swap Sat shift with James</span><span class="pill brk">PENDING</span></div>
+    </div>
+  </div>
+
+  <div class="screen" id="s-hours" hidden>
+    <div class="card" style="margin-top:0"><h3>Hours this week</h3>
+      <div class="row"><span>Total</span><b>24.6 hrs</b></div>
+      <div class="bar"><i style="width:62%"></i></div>
+      <div class="row" style="margin-top:10px"><span>Regular</span><b>24.6</b></div>
+      <div class="row"><span>Overtime</span><b>0.0</b></div>
+      <div class="row"><span>Breaks taken</span><b>2.5 hrs</b></div>
+    </div>
+    <div class="card"><h3>By day</h3>
+      <div class="row"><span>Mon</span><b>8.0</b></div>
+      <div class="row"><span>Tue</span><b>8.1</b></div>
+      <div class="row"><span>Wed</span><b>—</b></div>
+      <div class="row"><span>Thu</span><b>8.5</b></div>
+    </div>
+    <button class="bigbtn" style="background:var(--acc);margin-top:14px" onclick="this.textContent='Timesheet sent ✓'">EXPORT TIMESHEET</button>
+  </div>
+
+  <div class="screen" id="s-team" hidden>
+    <div class="card" style="margin-top:0"><h3>On the floor now</h3>
+      <div class="row"><span>Maria G. — Tables</span><span class="pill on">ON SHIFT</span></div>
+      <div class="row"><span>James R. — Counter</span><span class="pill on">ON SHIFT</span></div>
+      <div class="row"><span>Priya S. — Booths</span><span class="pill brk">ON BREAK</span></div>
+      <div class="row"><span>Tom H. — Kitchen</span><span class="pill late">LATE</span></div>
+      <div class="row"><span>Ana L. — Tables</span><span class="pill off">OFF</span></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="on" data-t="s-home">Home</button>
+    <button data-t="s-sched">Schedule</button>
+    <button data-t="s-hours">Hours</button>
+    <button data-t="s-team">Team</button>
+  </div>
+</div>
+
+<p class="note">Prototype built in HTML / CSS / JavaScript from the case study flows. <a href="../case-studies/diner.html">Read the All American Diner case study</a> · Companion piece: <a href="dashboard.html">the supervisor dashboard prototype</a>.</p>
+
+<script>
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==b.dataset.t)});
+const btn=document.getElementById('clockbtn'); let inNow=false;
+btn.onclick=()=>{inNow=!inNow;btn.textContent=inNow?'CLOCK OUT':'CLOCK IN';btn.classList.toggle('out',inNow)};
+function tick(){const d=new Date();const t=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});document.getElementById('clock').textContent=t;document.getElementById('sb-time').textContent=t;document.getElementById('date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+tick();setInterval(tick,15000);
+</script>
+</body>
+</html>
