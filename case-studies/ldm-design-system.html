@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDM Design System — A Bigger System for Logo Design Masters · Case Study · Alex Burdier</title>
+<meta name="description" content="Case study: the Logo Design Masters design system — brand tokens sampled from the live site, 22 components, and the studio's real pricing packages rebuilt as governed components.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--acc-d:#1f56e0;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+.cta{display:inline-block;margin-top:22px;background:var(--acc);color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:500}
+.cta:hover{background:var(--acc-d)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px}
+p{max-width:720px} ul{max-width:720px} table{border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 14px;text-align:left}
+th{background:var(--soft)}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Case Study · Design Systems</div>
+  <h1>LDM Design System — a Bigger System, Built on a Real Brand</h1>
+  <p class="lede">Logo Design Masters has sold logo, web and UX packages from the same website for years. This project turns that site into a system: its brand sampled pixel-by-pixel, its pages decomposed into 22 governed components, and its pricing rebuilt as data-driven components — so the next page, package or campaign ships in hours, not weeks.</p>
+  <div class="meta"><span>Client: Logo Design Masters (own consultancy)</span><span>Scope: Tokens · 22 CSS components · 9 React components</span><span>Companion: Aurora mini system</span></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Why a second, bigger system</h2>
+  <p><a href="https://alex2830.github.io/mini-design-system-Public/examples/">Aurora</a> proved the token discipline on a compact starter. LDM is the production case: a real business with a real brand, real prices and real customers. A system that works here has to carry marketing pages, package commerce and client communication — not just interface chrome.</p>
+  <h2>Sampled, not invented</h2>
+  <p>The brand values were extracted from the live website's own pixels:</p>
+  <table>
+    <tr><th>Token</th><th>Value</th><th>Sampled from</th></tr>
+    <tr><td>Brand 600 (primary)</td><td>#2B7FEC</td><td>The hero call-to-action button</td></tr>
+    <tr><td>Accent 500</td><td>#13B8F2</td><td>The package "Pay" buttons</td></tr>
+    <tr><td>Mark</td><td>#1CACDE</td><td>The diamond logo itself</td></tr>
+    <tr><td>Ink / Slate</td><td>#23262B / #333A4D</td><td>Headline text / hero overlay</td></tr>
+  </table>
+  <p style="margin-top:16px">Typography follows the site's voice: Poppins for display, Roboto for body. Nothing in the system is a guess about the brand — it is the brand, measured.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What's inside</h2>
+  <ul>
+    <li><strong>Tokens</strong> — color scales for brand and accent, ink neutrals, semantic states, a six-step type scale, 4pt spacing, radii and shadows, as CSS custom properties and JSON.</li>
+    <li><strong>22 CSS components</strong> — buttons in five variants, dark nav, hero, the site's service tabs, cards, logo grid, full form set (fields, errors, checkbox, switch), badges, alerts, toast, tables, accordion, breadcrumbs, pagination, process steps, testimonial, modal and footer.</li>
+    <li><strong>The signature component: the pricing card.</strong> The studio's real packages — Starter Logo $200, Professional Logo $550, Premium Brand Kit $950, with their real feature lists and the "Most popular" featured treatment — are one component with data, not three hand-built pages.</li>
+    <li><strong>9 React components</strong> for the interactive core, using the exact same class names as the CSS.</li>
+    <li><strong>A showcase that rebuilds the homepage</strong> — hero, services tabs, pricing, work grid, order process and FAQ — entirely from system parts.</li>
+  </ul>
+  <p><a class="cta" href="https://alex2830.github.io/ldm-design-system/examples/">Open the live showcase</a></p>
+  <p style="margin-top:18px">Code: <a href="https://github.com/alex2830/ldm-design-system">github.com/alex2830/ldm-design-system</a> · The brand in context: <a href="logo-design-masters.html">Logo Design Masters case study</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Design decisions</h2>
+  <ul>
+    <li><strong>Measure the brand before systematizing it.</strong> Sampling the shipped site's colors keeps the system honest — it documents what customers already see.</li>
+    <li><strong>Commerce patterns are first-class.</strong> Pricing cards, package tables and Pay actions get the same governance as buttons and forms, because for this business they <em>are</em> the interface.</li>
+    <li><strong>One class vocabulary, two runtimes.</strong> The React components render the same classes as the static CSS, so a page can migrate without restyling.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="design-systems.html">← Previous case study: Enterprise Design Systems</a> · <a href="../index.html">Portfolio home</a>
+</div></footer>
+</body>
+</html>
