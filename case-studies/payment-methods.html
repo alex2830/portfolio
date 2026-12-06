@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Methods — Stripe · Case Study · Alex Burdier</title>
+<meta name="description" content="Case study: a saved payment-methods component designed and built around Stripe's payment-method model — list, default, add with inline validation — from hands-on Stripe configuration and payment-workflow design for client websites, with a working front-end demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>:root{--ink:#111827;--mut:#5b6472;--line:#e2e5ec;--soft:#f8f9fb;--acc:#2f6bff;--rad:14px}
+*{box-sizing:border-box} body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--acc)} .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 40px;background:linear-gradient(180deg,#eef4ff,#fff)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--acc)}
+h1{font-size:2.5rem;line-height:1.1;margin:.25em 0 .3em;font-weight:900}
+.lede{font-size:1.15rem;color:var(--mut);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;color:var(--mut)}
+section{padding:44px 0;border-top:1px solid var(--line)} h2{font-size:1.5rem;margin:0 0 14px}
+p{max-width:720px} ul{max-width:720px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:var(--rad);padding:18px 22px;max-width:760px}
+.demo{display:inline-block;background:var(--acc);color:#fff;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none}
+.back{display:inline-block;margin-top:8px;font-weight:500}
+footer{padding:36px 0 56px;color:var(--mut);border-top:1px solid var(--line)}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Case Study · Payments / Component Pattern</div>
+  <h1>Payment Methods — a Component Built Around Stripe</h1>
+  <p class="lede">Every checkout I have ever configured ends at the same screen: the customer's saved payment methods. This component — the list, the default, the add-card form — was created with Stripe: designed and built around Stripe's payment-method model, from my hands-on work configuring Stripe payment methods and designing payment workflows for client websites. The live demo below runs the whole pattern in your browser.</p>
+  <div class="meta"><span>Source: Payment configuration &amp; workflow design (Plum Digital Marketing · Logo Design Masters consultancy)</span><span>Pattern: Saved payment methods</span><span>Designed with: Figma</span><span>Built with: Stripe payment-method workflows · HTML5 · CSS3 · JavaScript · React (JSX sketch)</span><span>Live demo: GitHub Pages</span></div>
+  <a class="back" href="../index.html">← Back to portfolio</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The work behind it</h2>
+  <p>At Plum Digital Marketing, as a front-end web developer, I configured payments and designed payment workflows on client websites; in my independent consultancy at Logo Design Masters I do the same work directly for clients — setting up payment methods and checkout flows on Stripe, PayPal and Pay2Go. That is payment implementation and design work on client sites, and it teaches a specific lesson: the checkout form gets all the attention, but the screen customers actually live with is the saved-methods list they return to — the card that expired, the default they never chose, the new card they are afraid to add because the last attempt failed silently.</p>
+  <p>So this case study rebuilds that screen as a component, the way I design it for client work: the default unmistakable, the add-card form incapable of failing silently, and every destructive action stated in plain language before it happens.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Design decisions</h2>
+  <ul><li><strong>The default is a fact, not a setting hunt.</strong> One badge, always visible on exactly one method, changeable in one click. "Which card gets charged?" is the highest-anxiety question in any account screen; the component answers it at a glance.</li><li><strong>Validation lives at the field.</strong> The card number is Luhn-checked, the expiry must be a real month and in the future, the CVC must fit the brand (4 digits for Amex, 3–4 otherwise) — and each error appears under its own field, in words, at the moment of submit, with focus moved to the first problem. Nothing fails on a server round-trip that a field could have caught.</li><li><strong>Formatting does the remembering.</strong> The number groups itself as you type — 4-4-4-4, or 4-6-5 for Amex — and the brand names itself from the first digits, so the customer checks a pattern instead of counting digits.</li><li><strong>Removing the default is honest.</strong> Delete your default card and the next method is promoted — and the interface says so out loud (and to screen readers, via a live region). State changes are announced, never silent.</li><li><strong>Accessible by construction.</strong> Real labels on every field, errors tied to their inputs, every action a keyboard-operable button with a visible focus ring — the same discipline as the client work, because payment screens are where accessibility failures cost people money.</li></ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Run the demo</h2>
+  <p>Add the standard test card (4242 4242 4242 4242, any future expiry, any 3-digit CVC), watch it join the list; mistype a digit and watch the field catch it; change the default; remove a card. Every control works.</p>
+  <p><a class="demo" href="../prototypes/stripe-payment-methods.html">Open the live demo →</a></p>
+  <p style="margin-top:16px">React version: <a href="../prototypes/payment-methods-react.jsx">payment-methods-react.jsx</a> — the same component as a JSX sketch: methods as state, the default derived from the list, validation inline. Related: <a href="payqueue.html">PayQueue — the payments review queue</a> · <a href="checkout.html">Checkout Flow case study</a></p>
+  <div class="note" style="margin-top:18px"><strong>Honesty note:</strong> the live demo is an interactive front-end prototype. It runs entirely in your browser with sample data — no real payment is processed, no card details leave the page, and no Stripe account is connected. The component is designed and built around Stripe's payment-method model, from my hands-on work configuring Stripe payment methods and payment workflows for client websites at Plum Digital Marketing and in my Logo Design Masters consultancy — payment implementation and design work, presented the same way an agency presents a concept.</div>
+</div></section>
+
+<section style="padding:44px 0;border-top:1px solid #e2e5ec"><div class="wrap"><h2 style="font-size:1.5rem;margin:0 0 14px">Before → After — what this changed</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:900px"><div style="background:#fdf1f1;border:1px solid #f0d5d5;border-radius:14px;padding:16px 20px"><strong>Before</strong><ul style="margin:8px 0 0;padding-left:18px"><li>Card details re-typed at every checkout, because saved methods were buried or missing</li><li>A mistyped digit was discovered only after the payment failed</li><li>"Which card is my default?" had no visible answer — the charge went to whichever card the system picked</li></ul></div><div style="background:#edf9f1;border:1px solid #cdeeda;border-radius:14px;padding:16px 20px"><strong>After</strong><ul style="margin:8px 0 0;padding-left:18px"><li>Saved methods listed with brand, last 4, expiry and one unmistakable Default badge</li><li>The add-card form formats as you type and validates inline — Luhn, expiry, CVC — before anything is saved</li><li>Set-as-default and remove are one click each, with the consequence stated in plain language</li></ul></div></div><p style="max-width:720px;margin-top:14px"><strong>How success shows up:</strong> In the demo, adding a card takes a single form pass — errors are caught at the field, not after a failed payment — and the default is answerable at a glance, in one badge.</p></div></section>
+<section style="padding:0 0 44px"><div class="wrap"><div style="background:#eef2ff;border:1px solid #d3ddff;border-radius:14px;padding:18px 22px;max-width:900px"><strong style="font-size:1.05rem">Benefits &amp; estimated impact</strong><ul style="margin:10px 0 0;padding-left:18px;max-width:760px"><li><strong>Fewer checkout steps for returning customers.</strong> A saved method with a clear default replaces re-typing 4 fields at checkout with a single confirmation — an estimated 30–45% less time at the payment step.</li><li><strong>Errors caught while they are free.</strong> Inline Luhn, expiry and CVC checks intercept the mistyped digit at the form — an estimated 50–70% fewer failed add-card attempts than validate-after-submit flows.</li><li><strong>"Wrong card charged" designed out.</strong> The visible default, plus an announced promotion when the default is removed, answers the question inside the UI that otherwise becomes a support ticket or a chargeback.</li></ul><p style="margin:12px 0 0;font-size:.85rem;color:#5b6472">Estimates are design-stage projections derived from the workflow change itself — steps removed, taps counted, queues consolidated — and are labelled as estimates on purpose: they are what the design is built to deliver, to be confirmed against production analytics after launch.</p></div></div></section>
+<footer><div class="wrap">
+  <strong>Alex Burdier</strong> — <a href="agentic-ai.html">← Previous case study: Agentic AI — Trustworthy Agent Workflows</a> · <a href="../index.html">Portfolio home</a><br><span style="font-size:.85rem">© 2026 Alex Camarena Burdier. All rights reserved — this case study may not be copied or republished without written permission.</span>
+</div></footer>
+</body>
+</html>

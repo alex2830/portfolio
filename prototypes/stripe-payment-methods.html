@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Methods — Stripe Component Demo · Alex Burdier</title>
+<meta name="description" content="Interactive front-end prototype of a saved payment-methods component designed and built by Alex Burdier around Stripe's payment-method model: list, add with inline validation, set default, remove. Sample data only — no real payment is processed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0a2540;--mut:#5b6472;--line:#e2e5ec;--soft:#f6f9fc;--acc:#635bff;--acc-d:#4b44d6;--ok:#12805c;--err:#c81e3a}
+body{margin:0;font-family:"Roboto",system-ui,sans-serif;background:var(--soft);color:var(--ink);line-height:1.55}
+.stage{max-width:920px;margin:0 auto;padding:38px 20px 54px}
+h1{font-size:1.9rem;margin:0 0 8px;line-height:1.15}
+.lede{color:var(--mut);max-width:600px;margin:0}
+.protonote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:13px 18px;max-width:640px;margin-top:18px;font-size:.95rem}
+.notes{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;max-width:640px;margin-top:18px}
+.notes li{margin-bottom:6px;font-size:.95rem}
+/* --- the component --- */
+.pm{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(10,37,64,.08);max-width:640px;margin-top:26px;padding:24px}
+.pm-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.pm-head h2{font-size:1.2rem;margin:0}
+.pm-head p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid transparent}
+.btn-acc{background:var(--acc);color:#fff}.btn-acc:hover{background:var(--acc-d)}
+.btn-ghost{background:#fff;color:var(--acc);border-color:#cfd6ff}
+.btn-quiet{background:none;border:none;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;padding:8px 10px;border-radius:8px}
+.btn-danger{background:none;border:none;color:var(--err);font:inherit;font-weight:700;cursor:pointer;padding:8px 10px;border-radius:8px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a5a0ff;outline-offset:2px}
+.pm-list{list-style:none;margin:20px 0 0;padding:0}
+.pm-item{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;flex-wrap:wrap}
+.brand{flex:none;min-width:58px;text-align:center;font-weight:900;font-size:.72rem;letter-spacing:.06em;color:#fff;background:#425466;border-radius:7px;padding:6px 4px}
+.brand.visa{background:#1a1f71}.brand.mastercard{background:#7a2e0e}.brand.amex{background:#2e77bc}.brand.discover{background:#8a5a00}
+.pm-item .info{flex:1;min-width:150px}
+.pm-item .t{font-weight:700;font-size:.95rem}
+.pm-item .s{font-size:.82rem;color:var(--mut)}
+.badge{flex:none;background:#eef2ff;color:var(--acc-d);border:1px solid #d3ddff;font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px}
+.pm-item .acts{flex:none;display:flex;gap:2px;margin-left:auto}
+.pm-empty{border:1px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--mut);margin-top:20px}
+/* --- the form --- */
+.pm-form{border-top:1px solid var(--line);margin-top:8px;padding-top:20px}
+.pm-form h3{margin:0 0 4px;font-size:1.02rem}
+.pm-form .hint{color:var(--mut);font-size:.86rem;margin:0 0 14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+.field input{width:100%;padding:12px 13px;border:1px solid #cbd2e1;border-radius:10px;font:inherit;background:#fff}
+.field input[aria-invalid="true"]{border-color:var(--err)}
+.err{display:none;color:var(--err);font-size:.84rem;margin-top:5px}
+.err.on{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.form-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.success{display:none;background:#e7f8ef;border:1px solid #2fbf71;color:#0d5c3f;border-radius:12px;padding:13px 16px;font-size:.92rem;margin-top:16px}
+.success.on{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{color:var(--mut);font-size:.85rem;margin-top:30px;max-width:640px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <h1>Payment Methods — a component built around Stripe</h1>
+  <p class="lede">The saved-cards screen from my payment-workflow work, rebuilt as a working component: a list people can trust at a glance, an add-card form that catches its own errors, and a default that is never ambiguous.</p>
+  <div class="protonote"><strong>Interactive front-end prototype.</strong> Everything runs in this page with sample data — no real payment is processed and no card details leave your browser. Try the standard test number <strong>4242 4242 4242 4242</strong>, any future expiry, any 3-digit CVC.</div>
+  <div class="notes"><strong>Design decisions on show</strong>
+    <ul>
+      <li><strong>The default is a fact, not a setting hunt:</strong> one badge, always visible, changeable in one click.</li>
+      <li><strong>Errors at the field, not after the submit:</strong> the number is Luhn-checked, the expiry must be real and future, the CVC must fit the brand — each message sits under the field it belongs to.</li>
+      <li><strong>Formatting does the remembering:</strong> the number groups itself as you type (4-6-5 for Amex), and the brand names itself.</li>
+      <li><strong>Removing the default is honest:</strong> the next method is promoted and the change is announced, never silent.</li>
+    </ul>
+  </div>
+
+  <div class="pm" aria-label="Payment methods component demo">
+    <div class="pm-head">
+      <div><h2>Payment methods</h2><p>Sample data — fictional cardholders, test numbers only.</p></div>
+      <button class="btn btn-acc" id="add-btn" type="button" aria-expanded="false" aria-controls="pm-form-wrap">Add payment method</button>
+    </div>
+
+    <ul class="pm-list" id="pm-list"></ul>
+    <div class="pm-empty" id="pm-empty" hidden>No payment methods saved yet. Add one below — it becomes your default automatically.</div>
+
+    <div id="pm-form-wrap" hidden>
+      <form class="pm-form" id="pm-form" novalidate>
+        <h3>Add a payment method</h3>
+        <p class="hint">Fields are validated as you submit: number (Luhn check), expiry and CVC. Nothing is sent anywhere.</p>
+        <div class="field">
+          <label for="f-name">Name on card</label>
+          <input id="f-name" name="name" type="text" autocomplete="cc-name" placeholder="e.g. Jordan M.">
+          <p class="err" id="e-name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-number">Card number</label>
+          <input id="f-number" name="number" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" aria-describedby="e-number">
+          <p class="err" id="e-number" role="alert"></p>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="f-exp">Expiry (MM/YY)</label>
+            <input id="f-exp" name="exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" aria-describedby="e-exp">
+            <p class="err" id="e-exp" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-cvc">CVC</label>
+            <input id="f-cvc" name="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" aria-describedby="e-cvc">
+            <p class="err" id="e-cvc" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-zip">ZIP / postal code <span style="color:var(--mut);font-weight:400">(optional)</span></label>
+            <input id="f-zip" name="zip" type="text" autocomplete="postal-code" placeholder="28277">
+            <p class="err" id="e-zip" role="alert"></p>
+          </div>
+        </div>
+        <div class="form-acts">
+          <button class="btn btn-acc" id="save-btn" type="submit">Save payment method</button>
+          <button class="btn btn-ghost" id="cancel-btn" type="button">Cancel</button>
+        </div>
+        <div class="success" id="form-success" role="status"></div>
+      </form>
+    </div>
+    <p class="sr" aria-live="polite" id="announcer"></p>
+  </div>
+
+  <footer>Payment Methods — a payment-method management component by Alex Burdier. The pattern comes from configuring Stripe payment methods and designing payment workflows for client websites; all data on this page is sample data and no real payment is processed.<br>Designed with: Figma<br>Built with: Stripe payment-method workflows · HTML5 · CSS3 · JavaScript · React (JSX sketch)<br>Live demo: GitHub Pages</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var methods = [
+    {id:1, brand:"Visa",       last4:"4242", exp:"12/2028", name:"Jordan M.", isDefault:true},
+    {id:2, brand:"Mastercard", last4:"4444", exp:"06/2027", name:"Jordan M.", isDefault:false},
+    {id:3, brand:"American Express", last4:"0005", exp:"03/2029", name:"Taylor R.", isDefault:false}
+  ];
+  var nextId = 4;
+  var list = document.getElementById("pm-list"),
+      empty = document.getElementById("pm-empty"),
+      announcer = document.getElementById("announcer"),
+      addBtn = document.getElementById("add-btn"),
+      wrap = document.getElementById("pm-form-wrap"),
+      form = document.getElementById("pm-form"),
+      success = document.getElementById("form-success");
+
+  function announce(msg){ announcer.textContent = ""; setTimeout(function(){ announcer.textContent = msg; }, 30); }
+
+  function render(){
+    list.innerHTML = "";
+    empty.hidden = methods.length !== 0;
+    methods.forEach(function(m){
+      var li = document.createElement("li");
+      li.className = "pm-item"; li.dataset.id = m.id;
+      var b = document.createElement("span");
+      b.className = "brand " + (m.brand === "American Express" ? "amex" : m.brand.toLowerCase());
+      b.textContent = m.brand === "American Express" ? "AMEX" : m.brand.toUpperCase();
+      var info = document.createElement("div"); info.className = "info";
+      info.innerHTML = '<div class="t"></div><div class="s"></div>';
+      info.querySelector(".t").textContent = m.brand + " •••• " + m.last4;
+      info.querySelector(".s").textContent = "Expires " + m.exp + " · " + m.name;
+      li.appendChild(b); li.appendChild(info);
+      if (m.isDefault){
+        var badge = document.createElement("span");
+        badge.className = "badge"; badge.textContent = "Default";
+        li.appendChild(badge);
+      }
+      var acts = document.createElement("div"); acts.className = "acts";
+      if (!m.isDefault){
+        var sd = document.createElement("button");
+        sd.type = "button"; sd.className = "btn-quiet"; sd.textContent = "Set as default";
+        sd.setAttribute("aria-label", "Set " + m.brand + " ending in " + m.last4 + " as default");
+        sd.addEventListener("click", function(){ setDefault(m.id); });
+        acts.appendChild(sd);
+      }
+      var rm = document.createElement("button");
+      rm.type = "button"; rm.className = "btn-danger"; rm.textContent = "Remove";
+      rm.setAttribute("aria-label", "Remove " + m.brand + " ending in " + m.last4);
+      rm.addEventListener("click", function(){ removeMethod(m.id); });
+      acts.appendChild(rm);
+      li.appendChild(acts);
+      list.appendChild(li);
+    });
+  }
+
+  function setDefault(id){
+    methods.forEach(function(m){ m.isDefault = m.id === id; });
+    var m = methods.filter(function(x){ return x.id === id; })[0];
+    render();
+    announce(m.brand + " ending in " + m.last4 + " is now your default payment method.");
+  }
+
+  function removeMethod(id){
+    var m = methods.filter(function(x){ return x.id === id; })[0];
+    var wasDefault = m.isDefault;
+    methods = methods.filter(function(x){ return x.id !== id; });
+    var msg = m.brand + " ending in " + m.last4 + " removed.";
+    if (wasDefault && methods.length){
+      methods[0].isDefault = true;
+      msg += " " + methods[0].brand + " ending in " + methods[0].last4 + " is now your default.";
+    }
+    render();
+    announce(msg);
+  }
+
+  /* --- brand + formatting --- */
+  function digits(v){ return v.replace(/\D/g, ""); }
+  function brandOf(d){
+    if (/^4/.test(d)) return "Visa";
+    if (/^(5[1-5]|2[2-7])/.test(d)) return "Mastercard";
+    if (/^3[47]/.test(d)) return "American Express";
+    if (/^6/.test(d)) return "Discover";
+    return "Card";
+  }
+  function formatNumber(v){
+    var d = digits(v), brand = brandOf(d);
+    if (brand === "American Express"){
+      d = d.slice(0, 15);
+      return [d.slice(0,4), d.slice(4,10), d.slice(10,15)].filter(Boolean).join(" ");
+    }
+    d = d.slice(0, 19);
+    return d.replace(/(\d{4})(?=\d)/g, "$1 ");
+  }
+  function luhn(d){
+    var sum = 0, alt = false;
+    for (var i = d.length - 1; i >= 0; i--){
+      var n = parseInt(d.charAt(i), 10);
+      if (alt){ n *= 2; if (n > 9) n -= 9; }
+      sum += n; alt = !alt;
+    }
+    return d.length >= 13 && sum % 10 === 0;
+  }
+
+  var numIn = document.getElementById("f-number"),
+      expIn = document.getElementById("f-exp"),
+      cvcIn = document.getElementById("f-cvc"),
+      nameIn = document.getElementById("f-name");
+
+  numIn.addEventListener("input", function(){ numIn.value = formatNumber(numIn.value); clearErr("number"); });
+  expIn.addEventListener("input", function(){
+    var d = digits(expIn.value).slice(0, 4);
+    expIn.value = d.length > 2 ? d.slice(0,2) + "/" + d.slice(2) : d;
+    clearErr("exp");
+  });
+  cvcIn.addEventListener("input", function(){ cvcIn.value = digits(cvcIn.value).slice(0, 4); clearErr("cvc"); });
+  nameIn.addEventListener("input", function(){ clearErr("name"); });
+
+  function setErr(key, msg){
+    var e = document.getElementById("e-" + key), input = document.getElementById("f-" + key);
+    e.textContent = msg; e.classList.add("on");
+    if (input) input.setAttribute("aria-invalid", "true");
+  }
+  function clearErr(key){
+    var e = document.getElementById("e-" + key), input = document.getElementById("f-" + key);
+    e.textContent = ""; e.classList.remove("on");
+    if (input) input.removeAttribute("aria-invalid");
+  }
+
+  function openForm(){
+    wrap.hidden = false; addBtn.setAttribute("aria-expanded", "true");
+    success.classList.remove("on");
+    nameIn.focus();
+  }
+  function closeForm(){
+    wrap.hidden = true; addBtn.setAttribute("aria-expanded", "false");
+    form.reset(); ["name","number","exp","cvc","zip"].forEach(clearErr);
+    success.classList.remove("on");
+    addBtn.focus();
+  }
+  addBtn.addEventListener("click", function(){ wrap.hidden ? openForm() : closeForm(); });
+  document.getElementById("cancel-btn").addEventListener("click", closeForm);
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var ok = true, firstBad = null;
+    var name = nameIn.value.trim(),
+        d = digits(numIn.value), brand = brandOf(d),
+        exp = expIn.value.trim(), cvc = cvcIn.value.trim();
+
+    if (!name){ setErr("name", "Enter the name on the card."); ok = false; firstBad = firstBad || nameIn; }
+    if (!luhn(d)){ setErr("number", "This card number doesn't pass the standard check — look for a mistyped digit."); ok = false; firstBad = firstBad || numIn; }
+    var em = exp.match(/^(\d{2})\/(\d{2})$/);
+    if (!em || +em[1] < 1 || +em[1] > 12){ setErr("exp", "Use a real month, MM/YY."); ok = false; firstBad = firstBad || expIn; }
+    else {
+      var now = new Date(), expEnd = new Date(2000 + (+em[2]), +em[1], 0, 23, 59, 59);
+      if (expEnd < now){ setErr("exp", "This card has expired — the date must be in the future."); ok = false; firstBad = firstBad || expIn; }
+    }
+    var cvcLen = brand === "American Express" ? 4 : 3;
+    if (!/^\d+$/.test(cvc) || (cvc.length !== cvcLen && cvc.length !== 4)){
+      setErr("cvc", "Enter the " + cvcLen + "-digit code on the card."); ok = false; firstBad = firstBad || cvcIn;
+    }
+    if (!ok){ if (firstBad) firstBad.focus(); return; }
+
+    var expFull = em[1] + "/20" + em[2];
+    var m = { id: nextId++, brand: brand, last4: d.slice(-4), exp: expFull, name: name, isDefault: methods.length === 0 };
+    methods.push(m);
+    render();
+    success.textContent = brand + " •••• " + m.last4 + " saved" + (m.isDefault ? " and set as your default." : ". It is in your list below.");
+    success.classList.add("on");
+    announce(success.textContent);
+    form.reset();
+    ["name","number","exp","cvc","zip"].forEach(clearErr);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
