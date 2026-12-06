@@ -10,7 +10,7 @@
 <style>
 :root{--ink:#191919;--mut:#6d6d6d;--line:#e3e3e3}
 *{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);background:#fff}
+body{margin:0;font-family:"Roboto",system-ui,sans-serif;color:var(--ink);background:#e9e9e9}
 .demo-bar{background:#111827;color:#dbe4f0;font-size:.85rem;text-align:center;padding:9px 14px}
 .demo-bar a{color:#8db4ff}
 header.site{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:26px;padding:13px 26px}
@@ -18,13 +18,23 @@ header.site b{letter-spacing:.34em;font-weight:900;font-size:1rem}
 header.site nav{display:flex;gap:22px;margin-left:auto;font-size:.9rem}
 header.site nav a{color:var(--ink);text-decoration:none}
 header.site nav a:hover{text-decoration:underline}
+.site-wrap{max-width:1560px;margin:0 auto;background:#fff;box-shadow:0 0 44px rgba(0,0,0,.10)}
 .band{background-image:url(../case-studies/img/bonamaison-home.jpg);background-size:100% auto;background-repeat:no-repeat;width:100%}
-.band.hero{height:min(62vw,560px);background-position:50% 0%}
-.band.spotlight{height:min(58vw,520px);background-position:50% 11.5%}
-.band.lazer{height:min(72vw,640px);background-position:50% 24%}
-.band.vitrine{height:min(150vw,1250px);background-position:50% 41%}
-.band.contato{height:min(52vw,470px);background-position:50% 86.5%}
-.band.rodape{height:min(84vw,760px);background-position:50% 100%}
+/* Exact tiling: the six bands are consecutive slices of the 861x5000 source
+   image (fractions of its height). aspect-ratio fixes each slice's height from
+   its width, and background-position is computed as a/(1-(b-a)) so the slices
+   share edges with no drift, crop or overlap at any viewport width. */
+.band.hero{aspect-ratio:861/235;background-position:50% 1.89%}
+.band.spotlight{aspect-ratio:861/600;background-position:50% 7.39%}
+.band.lazer{aspect-ratio:861/400;background-position:50% 20.11%}
+.band.vitrine{aspect-ratio:861/2850;background-position:50% 61.63%}
+.band.contato{aspect-ratio:861/350;background-position:50% 89.79%}
+.band.rodape{aspect-ratio:861/475;background-position:50% 100%}
+@media(max-width:640px){
+  header.site{flex-wrap:wrap;gap:8px 16px;padding:11px 16px}
+  header.site b{letter-spacing:.22em}
+  header.site nav{gap:14px;margin-left:0;font-size:.86rem}
+}
 .contact{max-width:1060px;margin:0 auto;padding:8px 22px 30px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
 @media(max-width:760px){.contact{grid-template-columns:1fr}}
 .contact h2{font-size:1.7rem;font-weight:900;letter-spacing:.02em;color:#c9c9c9;margin:10px 0 4px;line-height:1.15}
@@ -47,6 +57,7 @@ header.site nav a:hover{text-decoration:underline}
   </nav>
 </header>
 
+<div class="site-wrap">
 <div class="band hero" id="inicio" role="img" aria-label="Interior photography hero — dining space with designer furniture"></div>
 <div class="band spotlight" id="designers" role="img" aria-label="Designer spotlight — Brasileiro, Índio da Costa, and a green-wall interior"></div>
 <div class="band lazer" role="img" aria-label="Lazer e Bem Estar — outdoor lifestyle furniture"></div>
@@ -75,5 +86,6 @@ header.site nav a:hover{text-decoration:underline}
   <a href="checkout.html">Next prototype: Checkout Flow →</a> ·
   <a href="../index.html">Portfolio home</a>
 </nav>
+</div>
 </body>
 </html>
